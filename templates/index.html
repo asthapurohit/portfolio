@@ -53,8 +53,19 @@
     <p class="stickers__hint" data-drag-hint hidden>The stickers move. Drag them.</p>
 </section>
 
-<!-- PARSE: how Fleet Desk reads a trip. Plays when it scrolls into view. -->
-<section class="parse-band" aria-label="How Fleet Desk reads a trip">
+<!-- SPOTLIGHT: Fleet Desk, the case study to read first. The demo plays when it scrolls into view. -->
+<section class="spotlight" aria-labelledby="spot-title">
+    <div class="spotlight__text">
+        <p class="spotlight__tags"><span class="sticker sticker--sm panel__start">Start here</span><span class="spotlight__status">In use, not yet at scale</span></p>
+        <h2 class="spotlight__title" id="spot-title">Fleet Desk</h2>
+        <p class="spotlight__deck">An AI operations desk for an 11-truck cement fleet. Drivers keep reporting trips in Hinglish on WhatsApp; the owner gets per-truck P&amp;L, payroll and a list of what needs attention.</p>
+        <dl class="spotlight__stats">
+            <div><dt>237</dt><dd>trips traced to find costs missing from the monthly summary</dd></div>
+            <div><dt>29</dt><dd>odometer anomalies flagged in the first month</dd></div>
+            <div><dt>100%</dt><dd>of drivers’ payroll matched the fleet’s own sheet</dd></div>
+        </dl>
+        <p class="spotlight__actions"><a class="btn btn--orange" href="/work/fleet-desk">Read the Fleet Desk case study</a></p>
+    </div>
     <figure class="parse is-done" data-parse aria-labelledby="parse-cap">
         <div class="parse__chat">
             <p class="parse__who">Driver, on WhatsApp</p>
@@ -79,7 +90,7 @@
     <div class="cine__bar cine__bar--top" aria-hidden="true"></div>
     <div class="cine__bar cine__bar--bottom" aria-hidden="true"></div>
     {% set scenes = [
-        {'c': 'orange', 'num': '237', 'label': 'trips I traced to find costs missing from a cement fleet’s monthly summary.', 'who': 'Fleet Desk', 'track': 'B2B & operations', 'href': '/work/fleet-desk'},
+        {'c': 'orange', 'num': '50+', 'label': 'people at L&T used the issue tracker I helped ship, every day.', 'who': 'L&T Issue Tracker', 'track': 'B2B & operations', 'href': '/work/lt-issue-tracker'},
         {'c': 'blue', 'num': '1,499', 'label': 'Groww app reviews sorted into a weekly brief for the product team.', 'who': 'Groww Weekly Review Pulse', 'track': 'AI products', 'href': '/work/groww-weekly-review-pulse'},
         {'c': 'magenta', 'num': '7 → 2', 'label': 'steps to log your reading, in my Goodreads Quick Log PRD.', 'who': 'Goodreads Quick Log', 'track': 'Product strategy', 'href': '/work/goodreads-quick-log'},
     ] %}

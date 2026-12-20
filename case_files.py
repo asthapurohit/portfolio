@@ -24,7 +24,7 @@ CASE_FILES = [
         'role': 'Freelance: research, product and build',
         'stack': 'LLM parsing, React, Firebase. Built with Claude as coding partner.',
         'year': '2026',
-        'status': 'Paused, not deployed',
+        'status': 'In use, not yet at scale',
         'cover_metric': '29',
         'cover_label': 'Odometer anomalies flagged in the first month',
         'figure_label': 'B2B · SMB operations',
@@ -539,7 +539,7 @@ def case_sections(project):
                 )},
                 {'label': 'Result', **_text(
                     'Flagged 29 odometer anomalies in the first month, and payroll matched the fleet’s own sheet for '
-                    'every driver. The app is paused and not deployed.'
+                    'every driver. It is in use, not yet at scale.'
                 )},
             ],
             'context': [narrative[0]],
@@ -570,8 +570,8 @@ def case_sections(project):
                 'owner’s call, so Fleet Desk shows both totals.',
                 'I didn’t trust the LLM with money: every parsed trip goes through odometer and total checks before '
                 'it reaches P&L or payroll.',
-                'Status: paused and not deployed. A production launch still needs a security-rules test and a '
-                'backed-up production copy.',
+                'Status: in use, not yet at scale. Each fleet’s data is kept separate, so more fleets can be added '
+                'without changing the product.',
             ],
             'tradeoffs_todo': None,
             'links': [],
