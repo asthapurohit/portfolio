@@ -29,24 +29,14 @@ a { color: inherit; }
 .skip:focus { left: 8px; }
 mark { background: none; color: inherit; }
 
-/* CUSTOM CURSOR: only on devices with a mouse (motion.js adds .has-cursor) */
-.cursor { display: none; }
-.has-cursor, .has-cursor * { cursor: none !important; }
-.has-cursor .cursor { display: block; position: fixed; inset: 0 auto auto 0; z-index: 100; pointer-events: none; mix-blend-mode: difference; }
-.cursor__dot, .cursor__ring { position: fixed; top: 0; left: 0; border-radius: 50%; will-change: transform; }
-.cursor__dot { width: 8px; height: 8px; margin: -4px 0 0 -4px; background: #fff; }
-.cursor__ring { width: 40px; height: 40px; margin: -20px 0 0 -20px; border: 1.5px solid #fff; display: grid; place-items: center;
-  transition: width 0.25s var(--ease-out), height 0.25s var(--ease-out), margin 0.25s var(--ease-out), background 0.25s, opacity 0.2s; }
-.cursor__label { font: 600 13px/1 var(--body); color: #000; opacity: 0; transition: opacity 0.15s; white-space: nowrap; }
-.cursor.is-link .cursor__ring { width: 64px; height: 64px; margin: -32px 0 0 -32px; background: rgba(255,255,255,0.18); }
-.cursor.is-label { mix-blend-mode: normal; }
-.cursor.is-label .cursor__ring { width: 84px; height: 84px; margin: -42px 0 0 -42px; background: var(--ink); border-color: var(--ink); }
-.cursor.is-label .cursor__label { opacity: 1; color: #fff; }
-.cursor.is-label.on-dark .cursor__ring { background: #fff; border-color: #fff; }
-.cursor.is-label.on-dark .cursor__label { color: #000; }
-.cursor.is-label .cursor__dot, .cursor.is-down .cursor__dot { opacity: 0; }
-.cursor.is-down .cursor__ring { width: 30px; height: 30px; margin: -15px 0 0 -15px; }
-.cursor.is-out .cursor__ring, .cursor.is-out .cursor__dot { opacity: 0; }
+/* CURSOR: a chunky arrow, black by default and blue over anything clickable.
+   Touch devices never show it. */
+@media (hover: hover) and (pointer: fine) {
+  html, body { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='32' viewBox='0 0 28 32'%3E%3Cpath d='M3 2 L3 25 L9.5 19 L14 29 L18.5 27 L14 17.5 L23 17.5 Z' fill='black' stroke='white' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") 3 2, auto; }
+  a, button, [role="button"], .panel, .parse, summary, label { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='32' viewBox='0 0 28 32'%3E%3Cpath d='M3 2 L3 25 L9.5 19 L14 29 L18.5 27 L14 17.5 L23 17.5 Z' fill='%232B59FF' stroke='white' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") 3 2, pointer; }
+  .stickers .sticker { cursor: grab; }
+  .stickers .sticker:active { cursor: grabbing; }
+}
 
 /* Display type */
 .hero__title, .work__title, .track__name, .panel__title, .panel__num, .about__title, .contact__big,
@@ -118,8 +108,7 @@ mark { background: none; color: inherit; }
 .s-blue { background: var(--blue); color: var(--paper); }
 .s-magenta { background: var(--magenta); }
 .s-alt { background: #FFE14D; }
-.stickers .sticker { cursor: grab; touch-action: none; }
-.stickers .sticker:active { cursor: grabbing; }
+.stickers .sticker { touch-action: none; }
 .stickers__hint { grid-column: 1 / -1; margin: -24px 0 0; font-size: 13px; color: var(--ink-2); }
 .sticker--sm { font-size: 15px; padding: 7px 10px 6px; border-width: 1.5px; border-radius: 8px; transform: rotate(-3deg); box-shadow: none; }
 

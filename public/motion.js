@@ -13,40 +13,6 @@
     nav.addEventListener('focusin', function () { nav.classList.remove('is-hidden'); });
   }
 
-  // Custom cursor: a dot that tracks the mouse and a ring that trails it.
-  // Only for a real mouse; touch devices keep their own behaviour.
-  var cur = document.querySelector('.cursor');
-  if (cur && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    document.documentElement.classList.add('has-cursor');
-    var dot = cur.querySelector('.cursor__dot'), ring = cur.querySelector('.cursor__ring'), label = cur.querySelector('.cursor__label');
-    var still = window.matchMedia('(prefers-reduced-motion: reduce)');
-    var mx = -100, my = -100, rx = -100, ry = -100;
-    var place = function (el, x, y) { el.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0)'; };
-    window.addEventListener('mousemove', function (e) {
-      mx = e.clientX; my = e.clientY; place(dot, mx, my);
-      cur.classList.remove('is-out');
-    }, { passive: true });
-    (function loop() {
-      var k = still.matches ? 1 : 0.18;   // with reduced motion the ring doesn't trail
-      rx += (mx - rx) * k; ry += (my - ry) * k; place(ring, rx, ry);
-      requestAnimationFrame(loop);
-    })();
-    document.addEventListener('mouseover', function (e) {
-      var t = e.target.closest ? e.target : null; if (!t) return;
-      // Links and buttons grow the ring; elsewhere a data-cursor area shows its word.
-      var link = t.closest('a, button, [role="button"]');
-      var labelled = link ? null : t.closest('[data-cursor]');
-      var text = labelled ? labelled.getAttribute('data-cursor') : '';
-      label.textContent = text;
-      cur.classList.toggle('is-label', !!text);
-      cur.classList.toggle('on-dark', !!t.closest('.work, .manifesto, .contact, .scene--blue'));
-      cur.classList.toggle('is-link', !text && !!link);
-    });
-    document.addEventListener('mousedown', function () { cur.classList.add('is-down'); });
-    document.addEventListener('mouseup', function () { cur.classList.remove('is-down'); });
-    document.documentElement.addEventListener('mouseleave', function () { cur.classList.add('is-out'); });
-  }
-
   // A click anywhere on a project panel opens its first link (the case study, or the doc).
   document.addEventListener('click', function (e) {
     var panel = e.target.closest && e.target.closest('.panel');

@@ -18,7 +18,7 @@
         </p>
     </div>
 
-    <figure class="parse is-done" data-cursor="Replay" data-parse aria-labelledby="parse-cap">
+    <figure class="parse is-done" data-parse aria-labelledby="parse-cap">
         <div class="parse__chat">
             <p class="parse__who">Driver, on WhatsApp</p>
             <p class="parse__bubble" data-bubble>GJ-05 aaj plant se site gaya, <mark class="t1">31 ton</mark> load, diesel <mark class="t2">₹4,500</mark> diya. Odometer <mark class="t3">84,210</mark>.</p>
@@ -35,7 +35,7 @@
         <figcaption id="parse-cap">Sample message. This is how Fleet Desk turns a Hinglish trip report into a trip record, so drivers never fill in a form. <button class="parse__replay" type="button" data-replay hidden>Replay</button></figcaption>
     </figure>
 
-    <ul class="stickers" aria-label="Highlights" data-cursor="Drag">
+    <ul class="stickers" aria-label="Highlights">
         <li class="sticker s-orange" style="--r:-8deg">237 trips traced</li>
         <li class="sticker s-blue" style="--r:6deg">1,499 reviews read</li>
         <li class="sticker s-magenta" style="--r:-4deg">NextLeap Top Fellow</li>
@@ -90,7 +90,7 @@
         </header>
         <div class="track__items">
             {% for p in items %}
-            <article class="panel{% if p.preview_image %} panel--shot{% endif %}" id="{{ p.slug }}" data-cursor="Open">
+            <article class="panel{% if p.preview_image %} panel--shot{% endif %}" id="{{ p.slug }}">
                 {% if p.preview_image %}
                 <a class="panel__shot" href="{{ p.link or '/work/' ~ p.slug }}"{% if p.link %} target="_blank" rel="noopener"{% endif %} tabindex="-1" aria-hidden="true">
                     <img src="{{ p.preview_image }}" alt="" width="1440" height="900" loading="lazy" decoding="async" onerror="this.parentElement.remove()">
