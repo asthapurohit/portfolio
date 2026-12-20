@@ -1,5 +1,6 @@
 /* Ship It: a tiny pixel game for the hero handheld.
-   Run, jump the bugs, collect lightbulbs (ideas).
+   Run, jump the AI chips, collect lightbulbs (your own ideas).
+   Hitting a chip ends the run: AI-assisted, not AI-dependent.
    Jump: the A button, Space / Up / W / Enter, or a tap on the screen.
    B pauses and resumes. Start also pauses. */
 (function () {
@@ -81,13 +82,17 @@
     else if (f === 1) { rect(x + 6, y - 6, 3, 4, PANT); rect(x + 6, y - 2, 4, 2, SH); }
     else { rect(x + 3, y - 6, 3, 3, PANT); rect(x + 10, y - 7, 3, 3, PANT); rect(x + 2, y - 3, 4, 2, SH); rect(x + 12, y - 5, 3, 2, SH); }
   }
-  function cone(o) {   // a software bug
-    var x = o.x, y = GROUND, k = Math.floor(t * 8) % 2;
-    rect(x + 1, y - 2 - k, 1, 2, '#0E0E10'); rect(x + 5, y - 2 + k - 1, 1, 2, '#0E0E10'); rect(x + 9, y - 2 - k, 1, 2, '#0E0E10');
-    rect(x + 1, y - 8, 10, 6, '#9BE15D'); rect(x + 2, y - 9, 8, 1, '#9BE15D');
-    rect(x + 6, y - 8, 1, 6, '#5E9C2E');
-    rect(x + 9, y - 10, 4, 3, '#5E9C2E'); rect(x + 11, y - 9, 1, 1, '#FF2D8E');
-    rect(x + 12, y - 12, 1, 2, '#0E0E10'); rect(x + 13, y - 13, 1, 1, '#0E0E10');
+  var GLYPH = { A: ['010', '101', '111', '101', '101'], I: ['111', '010', '010', '010', '111'] };
+  function glyph(ch, x, y, c) {
+    GLYPH[ch].forEach(function (row, r) { for (var k = 0; k < 3; k++) if (row[k] === '1') rect(x + k, y + r, 1, 1, c); });
+  }
+  function cone(o) {   // an "AI" chip
+    var x = o.x, y = GROUND, glow = Math.floor(t * 4) % 2;
+    for (var k = 0; k < 4; k++) { rect(x + 2 + k * 3, y - 14, 1, 2, '#9A9C9F'); rect(x + 2 + k * 3, y - 2, 1, 2, '#9A9C9F'); }
+    rect(x, y - 12, 14, 10, '#2B59FF');
+    rect(x, y - 12, 14, 1, '#7E9BFF'); rect(x, y - 3, 14, 1, '#1A3BB8');
+    glyph('A', x + 3, y - 10, '#FFFFFF'); glyph('I', x + 8, y - 10, '#FFFFFF');
+    if (glow) rect(x + 12, y - 11, 1, 1, '#9BE15D');
   }
   function bubble(o) { // a lightbulb idea
     var x = o.x, y = o.y + Math.round(Math.sin((t + o.x * 0.05) * 4));
@@ -115,10 +120,11 @@
       if (blink()) text('PRESS A TO START', W / 2, 56, 8, '#FFFFFF', 'center');
     }
     if (mode === 'over') {
-      rect(0, 24, W, 56, 'rgba(20,10,30,0.7)');
-      text('BUG HIT!', W / 2, 30, 16, '#9BE15D', 'center');
-      text('IDEAS ' + score + '   HI ' + hi, W / 2, 52, 8, '#FFFFFF', 'center');
-      if (blink()) text('PRESS A', W / 2, 66, 8, '#FFE14D', 'center');
+      rect(0, 16, W, 76, 'rgba(20,10,30,0.78)');
+      text('AI-ASSISTED,', W / 2, 22, 12, '#FFE14D', 'center');
+      text('NOT AI-DEPENDENT.', W / 2, 40, 8, '#FFFFFF', 'center');
+      text('IDEAS ' + score + '   HI ' + hi, W / 2, 58, 8, '#9DB2FF', 'center');
+      if (blink()) text('PRESS A TO GO AGAIN', W / 2, 74, 8, '#FFE14D', 'center');
     }
   }
 
@@ -148,8 +154,8 @@
     for (var i = 0; i < things.length; i++) {
       var o = things[i];
       if (o.kind === 'cone') {
-        if (demo && o.x - tx1 < 18 && o.x - tx1 > 4) jump();   // the demo driver jumps on its own
-        if (o.x + 11 > tx0 && o.x + 2 < tx1 && GROUND - 9 < ty1) {
+        if (demo && o.x - tx1 < 20 && o.x - tx1 > 4) jump();   // the demo driver jumps on its own
+        if (o.x + 13 > tx0 && o.x + 1 < tx1 && GROUND - 12 < ty1) {
           if (demo) { o.x = -50; continue; }
           mode = 'over';
           if (score > hi) { hi = score; try { localStorage.setItem('shipit-hi', String(hi)); } catch (e) {} }
