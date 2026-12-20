@@ -1,5 +1,5 @@
 ---
-description: Match the minimal portfolio style, never invent content, stay scoped, stay accessible, and report what changed
+description: Match the bold portfolio style, never invent content, stay scoped, stay accessible, and report what changed
 alwaysApply: true
 ---
 
@@ -9,22 +9,12 @@ Flask + Jinja. Routes in `app.py`: `/` → `templates/index.html`, `/thoughts` �
 
 ## Match the existing visual style
 
-Minimal, editorial, dark. Reuse classes and tokens in `public/style.css`. Do not add a component library, Tailwind, icons, or decorative chrome.
+Bold and kinetic. Read `DESIGN_CONTEXT.md` before any visual change. Reuse the tokens and classes in `public/style.css`; no component library, Tailwind or icon set.
 
-- Fonts: `--font-display` (DM Serif Display) for the name, page and section titles, project and post titles, pull quotes; `--font-body` (Lato 400) for everything else. No monospace. Sentence case; no uppercase or letter-spaced labels.
-- Color: background `--color-bg` `#0F1117`; text `--color-text-heading`, `--color-text-body`, `--color-text-muted`; hairlines `--color-line`. One accent, `--color-accent` `#EA580C`, used only for availability ("Open to APM roles"), hover and focus.
-- Layout: `.container` (max 1200px, padding 24px). Screenshots sit in `.case-window` (1px border, 8px radius). Links are underlined text with `.case-chapter__cta`, never pills or buttons.
-- The homepage Work section is a compact index of `.work-row`s (screenshot or key metric, title, deck, meta line, links). Long write-ups, narratives and pull quotes belong on the `/work/<slug>` case study pages, not the homepage.
-- No numbering, captions, badges, window chrome, shadows, gradients, textures, or scroll or load animations. The hero chart (`figure.hero-gap`) is the one animated moment; don't add others.
-- Keep `:focus-visible` outlines. Honor `prefers-reduced-motion`.
-
-```html
-<!-- ✅ reuse the frame and the text link -->
-<div class="case-window">...</div>
-<a class="case-chapter__cta" href="/work/slug">Read case study</a>
-<!-- ❌ a new card system or pill button -->
-<div class="project-card">...</div>
-```
+- Fonts: Big Shoulders Display (uppercase) for display type, Instrument Sans for everything else.
+- Colour encodes the work track: orange = B2B & operations, blue = AI products, magenta = product strategy. Don't use track colours as decoration.
+- Pages extend `templates/base.html`. Work items render as `.panel`s inside `.track` sections, grouped by each item's `track` field.
+- Motion lives only in `public/motion.js`, inside `gsap.matchMedia('(prefers-reduced-motion: no-preference)')`. Animate transforms and opacity only. Without JS or with reduced motion, every element must show its final state.
 
 ## Never invent content
 

@@ -1,279 +1,210 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Astha Purohit — APM Candidate</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Lato:wght@400&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/style.css">
-</head>
-<body>
+{% extends "base.html" %}
+{% block body_class %}home{% endblock %}
+{% block content %}
 
-    <header class="site-header">
-        <div class="container">
-            <a class="logo" href="/" aria-label="Astha Purohit, home">AP</a>
-            <nav class="nav-links" aria-label="Main">
-                <a href="#work">Work</a>
-                <a href="#about">About</a>
-                <a href="/thoughts">Thoughts</a>
-                <a href="/AsthaPurohit_Resume.pdf" target="_blank" rel="noopener" class="nav-resume">Resume ↗</a>
-            </nav>
+<!-- HERO: the signature moment. A sample WhatsApp trip message becomes a structured trip,
+     the way Fleet Desk reads them. Without JS or with reduced motion, the final state shows. -->
+<section class="hero" data-hero>
+    <div class="hero__copy">
+        <h1 class="hero__title" aria-label="From WhatsApp chats to working software.">
+            <span class="line"><span>From WhatsApp</span></span>
+            <span class="line"><span>chats to</span></span>
+            <span class="line"><span>working software.</span></span>
+        </h1>
+        <p class="hero__lede">I'm Astha Purohit, Associate Product Manager at CWI Studio, based in Bangalore. I've built products for a truck fleet, a factory, an engineering team at L&amp;T and fintech app users. NextLeap Top Fellow.</p>
+        <p class="hero__actions">
+            <a class="btn btn--ink" href="/work/fleet-desk">Start with Fleet Desk</a>
+            <a class="btn" href="#work">See all work</a>
+        </p>
+    </div>
+
+    <div class="handheld" data-game role="group" aria-label="Ship It, a small game. Press A, Space or tap the screen to jump over AI chips and collect your own ideas.">
+        <span class="handheld__floor" aria-hidden="true"></span>
+        <span class="shoulder shoulder--l" aria-hidden="true"></span>
+        <span class="shoulder shoulder--r" aria-hidden="true"></span>
+        <div class="handheld__left" aria-hidden="true">
+            <span class="dpad"><i></i><i></i><b></b></span>
+            <span class="stick"></span>
         </div>
-    </header>
-
-    <!-- HERO -->
-    <section class="hero">
-        <div class="container hero-grid">
-        <div class="hero-content">
-            <p class="hero-intro">BTech CSE ’25 · NextLeap Top Fellow<span class="hero-intro__sep" aria-hidden="true"> · </span> <span class="hero-status">Open to APM roles</span></p>
-            <h1>Astha Purohit</h1>
-            <p class="hero-tagline">Product thinker. Behavior-first.</p>
-            <p class="hero-lede">
-                I find the gap between what users do and what products assume, then close it.
-                I'm a BTech CSE graduate from Parul University (Apr 2025), focused on behavioral research, product strategy, and building things people actually use.
-            </p>
-            <div class="hero-actions">
-                <a href="#work" class="case-chapter__cta">See my work</a>
-                <a href="/AsthaPurohit_Resume.pdf" class="case-chapter__cta" target="_blank" rel="noopener">Resume ↗</a>
-            </div>
+        <div class="handheld__screen">
+            <span class="handheld__led" aria-hidden="true"></span>
+            <canvas tabindex="0" aria-label="Game screen. Press Space or tap to jump."></canvas>
+            <span class="handheld__scan" aria-hidden="true"></span>
+            <span class="handheld__glass" aria-hidden="true"></span>
         </div>
-
-        <!-- The gap: what users do vs. what products assume. Without JS or with
-             reduced motion it shows the final frame (the gap closed). -->
-        <figure class="hero-gap" role="img" aria-label="Chart: what users do falls below what products assume, then rises to meet it.">
-            <svg class="hero-gap__chart" viewBox="0 0 300 180" aria-hidden="true">
-                <defs>
-                    <clipPath id="gap-wipe-assumed"><rect x="0" y="0" width="300" height="180"></rect></clipPath>
-                    <clipPath id="gap-wipe-actual"><rect x="0" y="0" width="300" height="180"></rect></clipPath>
-                </defs>
-                <line class="hero-gap__axis" x1="10" y1="170" x2="290" y2="170"></line>
-                <path class="hero-gap__area" d=""></path>
-                <path class="hero-gap__assumed" d="M10 160 C100 140 180 80 290 30" clip-path="url(#gap-wipe-assumed)"></path>
-                <path class="hero-gap__actual" d="M10 160 C100 140 180 80 290 30" clip-path="url(#gap-wipe-actual)"></path>
-                <circle class="hero-gap__dot" cx="290" cy="30" r="4"></circle>
-                <text class="hero-gap__label" x="220" y="112">The gap</text>
-            </svg>
-            <figcaption class="hero-gap__legend" aria-hidden="true">
-                <span class="hero-gap__key hero-gap__key--assumed">What products assume</span>
-                <span class="hero-gap__key hero-gap__key--actual">What users do</span>
-            </figcaption>
-        </figure>
-        <script>
-        (function () {
-            var fig = document.querySelector('.hero-gap');
-            if (!fig || !window.requestAnimationFrame) return;
-            var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-            var played = false;
-            try { played = sessionStorage.getItem('heroGapPlayed') === '1'; } catch (e) {}
-            if (reduce || played) return;
-
-            var A = [[10, 160], [100, 140], [180, 80], [290, 30]];   // what products assume
-            var D = [[10, 160], [100, 150], [180, 148], [290, 140]];  // what users do, before the fix
-            var q = function (s) { return fig.querySelector(s); };
-            var wipeAssumed = q('#gap-wipe-assumed rect');
-            var wipeActual = q('#gap-wipe-actual rect');
-            var actual = q('.hero-gap__actual');
-            var area = q('.hero-gap__area');
-            var label = q('.hero-gap__label');
-            var dot = q('.hero-gap__dot');
-
-            function curve(P) { return 'M' + P[0] + ' C' + P[1] + ' ' + P[2] + ' ' + P[3]; }
-            function back(P) { return 'L' + P[3] + ' C' + P[2] + ' ' + P[1] + ' ' + P[0] + ' Z'; }
-            function mix(t) { return D.map(function (p, i) { return [p[0] + (A[i][0] - p[0]) * t, p[1] + (A[i][1] - p[1]) * t]; }); }
-            function ease(t) { return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
-            function span(now, start, dur) { return Math.min(Math.max((now - start) / dur, 0), 1); }
-
-            function draw(now) {
-                wipeAssumed.setAttribute('width', 300 * ease(span(now, 0, 700)));
-                wipeActual.setAttribute('width', 300 * ease(span(now, 400, 800)));
-                var show = span(now, 1100, 400);
-                var close = ease(span(now, 1900, 800));
-                var cur = mix(close);
-                actual.setAttribute('d', curve(cur));
-                area.setAttribute('d', curve(cur) + ' ' + back(A));
-                area.style.fillOpacity = (0.18 * show * (1 - close)).toFixed(3);
-                // The label leaves before the rising line reaches it.
-                label.style.opacity = (show * (1 - span(now, 1900, 250))).toFixed(3);
-                dot.style.opacity = span(now, 2600, 300).toFixed(3);
-            }
-
-            function play() {
-                try { sessionStorage.setItem('heroGapPlayed', '1'); } catch (e) {}
-                var start = null;
-                function tick(t) {
-                    if (start === null) start = t;
-                    var now = t - start;
-                    draw(Math.min(now, 3000));
-                    if (now < 3000) requestAnimationFrame(tick);
-                }
-                requestAnimationFrame(tick);
-            }
-
-            draw(0);
-            if ('IntersectionObserver' in window) {
-                var io = new IntersectionObserver(function (entries) {
-                    if (entries[0].isIntersecting) { io.disconnect(); play(); }
-                }, { threshold: 0.5 });
-                io.observe(fig);
-            } else {
-                play();
-            }
-        })();
-        </script>
+        <div class="handheld__right">
+            <span class="handheld__ab">
+                <button type="button" class="hb hb--b" data-b aria-label="B, pause">B</button>
+                <button type="button" class="hb hb--a" data-a aria-label="A, start and jump">A</button>
+            </span>
+            <button type="button" class="hb-start" data-start>Start</button>
         </div>
-    </section>
+        <span class="grille grille--l" aria-hidden="true"></span>
+        <span class="grille grille--r" aria-hidden="true"></span>
+        <p class="handheld__brand" aria-hidden="true">AP-1</p>
+    </div>
 
-    <!-- WORK: a compact index. Full write-ups live on the /work/<slug> case study pages. -->
-    {% set built = case_files | selectattr('tag', 'equalto', 'Built') | list %}
-    {% set written = case_files | rejectattr('tag', 'equalto', 'Built') | list %}
-    <section class="case-files" id="work">
-        <div class="container">
-            <div class="case-files__header">
-                <h2 class="case-files__label">Work</h2>
-            </div>
+    <ul class="stickers" aria-label="Highlights">
+        <li class="sticker s-orange" style="--r:-8deg">237 trips traced</li>
+        <li class="sticker s-blue" style="--r:6deg">1,499 reviews read</li>
+        <li class="sticker s-magenta" style="--r:-4deg">NextLeap Top Fellow</li>
+        <li class="sticker s-orange s-alt" style="--r:9deg">50+ daily users at L&amp;T</li>
+    </ul>
+    <p class="stickers__hint" data-drag-hint hidden>The stickers move. Drag them.</p>
+</section>
 
-            {% if built %}
-            <section class="work-group" aria-labelledby="work-built">
-                <h3 class="work-group__title" id="work-built">Products I've built</h3>
-                {% for project in built %}
-                <article class="work-row" id="{{ project.slug }}">
-                    <div class="work-row__body">
-                        <h4 class="work-row__title">{{ project.title }}</h4>
-                        <p class="work-row__deck">{{ project.deck }}</p>
-                        <p class="work-row__meta">{{ project.role }} · {{ project.year }}{% if project.stack %} · {{ project.stack }}{% endif %}</p>
-                        <div class="case-chapter__actions">
-                            {% if project.link %}
-                            <a href="{{ project.link }}" target="_blank" rel="noopener" class="case-chapter__cta">Live demo ↗</a>
-                            {% endif %}
-                            {% for extra in project.more_links or [] %}
-                            <a href="{{ extra.href }}" target="_blank" rel="noopener" class="case-chapter__cta">{{ extra.label }} ↗</a>
-                            {% endfor %}
-                            {% if project.case_page is not false %}
-                            <a href="/work/{{ project.slug }}" class="case-chapter__cta">Read case study</a>
-                            {% endif %}
-                        </div>
-                        {% if project.link_note %}
-                        <p class="case-chapter__note">{{ project.link_note }}</p>
-                        {% endif %}
-                    </div>
-                    <div class="work-row__media">
-                        {% if project.preview_image %}
-                        <div class="case-window">
-                            <a href="{{ project.link or '/work/' ~ project.slug }}"{% if project.link %} target="_blank" rel="noopener"{% endif %} class="case-figure__link" aria-label="{% if project.link %}Live demo{% else %}Case study{% endif %}: {{ project.title }}">
-                                <div class="case-figure__frame">
-                                    <img
-                                        class="case-figure__image"
-                                        src="{{ project.preview_image }}"
-                                        alt="Preview of {{ project.title }}"
-                                        width="1440"
-                                        height="900"
-                                        loading="lazy"
-                                        decoding="async"
-                                        onerror="this.parentElement.classList.add('has-fallback'); this.remove();">
-                                    <div class="case-cover case-cover--fallback">
-                                        <p class="case-cover__title">{{ project.title }}</p>
-                                        <p class="case-cover__label">{{ project.liveDomain }}</p>
-                                    </div>
-                                </div>
-                            </a>
-                        </div>
-                        {% endif %}
-                    </div>
-                </article>
-                {% endfor %}
-            </section>
-            {% endif %}
+<!-- SPOTLIGHT: Fleet Desk, the case study to read first. The demo plays when it scrolls into view. -->
+<section class="spotlight" aria-labelledby="spot-title">
+    <div class="spotlight__text">
+        <p class="spotlight__tags"><span class="sticker sticker--sm panel__start">Start here</span><span class="spotlight__status">In use, not yet at scale</span></p>
+        <h2 class="spotlight__title" id="spot-title">Fleet Desk</h2>
+        <p class="spotlight__deck">An AI operations desk for an 11-truck cement fleet. Drivers keep reporting trips in Hinglish on WhatsApp; the owner gets per-truck P&amp;L, payroll and a list of what needs attention.</p>
+        <dl class="spotlight__stats">
+            <div><dt>237</dt><dd>trips traced to find costs missing from the monthly summary</dd></div>
+            <div><dt>29</dt><dd>odometer anomalies flagged in the first month</dd></div>
+            <div><dt>100%</dt><dd>of drivers’ payroll matched the fleet’s own sheet</dd></div>
+        </dl>
+        <p class="spotlight__actions"><a class="btn btn--orange" href="/work/fleet-desk">Read the Fleet Desk case study</a></p>
+    </div>
+    <figure class="parse is-done" data-parse aria-labelledby="parse-cap">
+        <div class="parse__chat">
+            <p class="parse__who">Driver, on WhatsApp</p>
+            <p class="parse__bubble" data-bubble>GJ-05 aaj plant se site gaya, <mark class="t1">31 ton</mark> load, diesel <mark class="t2">₹4,500</mark> diya. Odometer <mark class="t3">84,210</mark>.</p>
+        </div>
+        <div class="parse__arrow" aria-hidden="true"></div>
+        <dl class="parse__trip">
+            <div><dt>Truck</dt><dd>GJ-05</dd></div>
+            <div><dt>Route</dt><dd>Plant to site</dd></div>
+            <div class="f1"><dt>Load</dt><dd>31 t</dd></div>
+            <div class="f2"><dt>Diesel</dt><dd>₹4,500</dd></div>
+            <div class="f3"><dt>Odometer</dt><dd>84,210 km</dd></div>
+            <div class="parse__check"><dt>Check</dt><dd>Odometer matches the last trip</dd></div>
+        </dl>
+        <figcaption id="parse-cap">Sample message. Fleet Desk turns a driver's Hinglish WhatsApp report into a trip record, so drivers don't have to fill in a form. <button class="parse__replay" type="button" data-replay hidden>Replay</button></figcaption>
+    </figure>
+</section>
 
-            {% if written %}
-            <section class="work-group" aria-labelledby="work-written">
-                <h3 class="work-group__title" id="work-written">PRDs, teardowns and concepts</h3>
-                {% for project in written %}
-                <article class="work-row work-row--text" id="{{ project.slug }}">
-                    <div class="work-row__body">
-                        <h4 class="work-row__title">{{ project.title }}</h4>
-                        <p class="work-row__deck">{{ project.deck }}</p>
-                        <p class="work-row__meta">{{ project.figure_label or project.tag }} · {{ project.role }} · {{ project.year }}</p>
-                        <div class="case-chapter__actions">
-                            {% if project.doc_link %}
-                            <a href="{{ project.doc_link }}" target="_blank" rel="noopener" class="case-chapter__cta">{{ project.doc_label or 'Read the PRD' }} ↗</a>
-                            {% else %}
-                            <p class="case-chapter__note">TODO: add the PRD link</p>
-                            {% endif %}
-                            {% for extra in project.more_links or [] %}
-                            <a href="{{ extra.href }}" target="_blank" rel="noopener" class="case-chapter__cta">{{ extra.label }} ↗</a>
-                            {% endfor %}
-                            {% if project.case_page is not false %}
-                            <a href="/work/{{ project.slug }}" class="case-chapter__cta">Read case study</a>
-                            {% endif %}
-                        </div>
-                    </div>
-                    <div class="work-row__media">
-                        {% if project.cover_metric %}
-                        <p class="work-row__metric">{{ project.cover_metric }}</p>
-                        <p class="work-row__metric-label">{{ project.cover_label }}</p>
-                        {% endif %}
-                    </div>
-                </article>
-                {% endfor %}
-            </section>
-            {% endif %}
+<!-- CINEMA: three full-screen scenes, one per work track. With motion they pin and
+     play as you scroll; without it they are three plain full-colour sections. -->
+<section class="cine" data-cine aria-label="Three numbers from my work">
+    <div class="cine__bar cine__bar--top" aria-hidden="true"></div>
+    <div class="cine__bar cine__bar--bottom" aria-hidden="true"></div>
+    {% set scenes = [
+        {'c': 'orange', 'num': '50+', 'label': 'people at L&T used the issue tracker I helped ship, every day.', 'who': 'L&T Issue Tracker', 'track': 'B2B & operations', 'href': '/work/lt-issue-tracker'},
+        {'c': 'blue', 'num': '1,499', 'label': 'Groww app reviews sorted into a weekly brief for the product team.', 'who': 'Groww Weekly Review Pulse', 'track': 'AI products', 'href': '/work/groww-weekly-review-pulse'},
+        {'c': 'magenta', 'num': '7 → 2', 'label': 'steps to log your reading, in my Goodreads Quick Log PRD.', 'who': 'Goodreads Quick Log', 'track': 'Product strategy', 'href': '/work/goodreads-quick-log'},
+    ] %}
+    {% for s in scenes %}
+    <div class="scene scene--{{ s.c }}">
+        <div class="pillars" aria-hidden="true">{% for h in [38, 62, 46, 80, 54, 70, 42] %}<i style="--h:{{ h }}%"></i>{% endfor %}</div>
+        <div class="scene__inner">
+            <p class="scene__tag"><span class="sticker sticker--sm">{{ s.track }}</span></p>
+            <p class="scene__num">{{ s.num }}</p>
+            <p class="scene__label">{{ s.label }}</p>
+            <p class="scene__who"><a href="{{ s.href }}">{{ s.who }}: read the case study</a></p>
+        </div>
+    </div>
+    {% endfor %}
+</section>
 
-            {% if now_building %}
-            <section class="work-group" aria-labelledby="work-now">
-                <h3 class="work-group__title" id="work-now">Now building</h3>
-                <article class="work-row work-row--text">
-                    <div class="work-row__body">
-                        <h4 class="work-row__title">{{ now_building.title }}</h4>
-                        {% for line in now_building.narrative %}
-                        <p class="work-row__deck">{{ line }}</p>
-                        {% endfor %}
-                        <p class="work-row__meta">{{ now_building.role }} · {{ now_building.year }} · {{ now_building.stack }}</p>
-                    </div>
-                    <div class="work-row__media">
-                        <p class="work-row__metric">{{ now_building.tag }}</p>
-                    </div>
-                </article>
-            </section>
-            {% endif %}
+<!-- WORK: three tracks, colour-coded -->
+<section class="work" id="work" aria-labelledby="work-title">
+    <h2 class="work__title" id="work-title">Work</h2>
+
+    {% for track in tracks %}
+    {% set items = case_files | selectattr('track', 'equalto', track.key) | list %}
+    {% if items %}
+    <section class="track track--{{ track.color }}" aria-labelledby="track-{{ track.key }}">
+        <header class="track__head">
+            <h3 class="track__name" id="track-{{ track.key }}">{{ track.name }}</h3>
+            <p class="track__desc">{{ track.desc }}</p>
+        </header>
+        <div class="track__items">
+            {% for p in items %}
+            <article class="panel{% if p.preview_image %} panel--shot{% endif %}" id="{{ p.slug }}">
+                {% if p.preview_image %}
+                <a class="panel__shot" href="{{ p.link or '/work/' ~ p.slug }}"{% if p.link %} target="_blank" rel="noopener"{% endif %} tabindex="-1" aria-hidden="true">
+                    <img src="{{ p.preview_image }}" alt="" width="1440" height="900" loading="lazy" decoding="async" onerror="this.parentElement.remove()">
+                </a>
+                {% elif p.cover_metric %}
+                <div class="panel__metric">
+                    <p class="panel__num{% if p.cover_metric|length > 4 %} panel__num--long{% endif %}" data-count>{{ p.cover_metric }}</p>
+                    <p class="panel__num-label">{{ p.cover_label }}</p>
+                </div>
+                {% endif %}
+                <div class="panel__body">
+                    {% if p.flagship or p.status %}<p class="panel__status">{% if p.flagship %}<span class="sticker sticker--sm panel__start">Start here</span>{% endif %}{{ p.status or '' }}</p>{% endif %}
+                    <h4 class="panel__title">{% if p.case_page is not false %}<a href="/work/{{ p.slug }}">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}</h4>
+                    <p class="panel__deck">{{ p.deck }}</p>
+                    <p class="panel__meta">{{ p.role }}, {{ p.year }}</p>
+                    <p class="panel__links">
+                        {% if p.case_page is not false %}<a href="/work/{{ p.slug }}">Read case study</a>{% endif %}
+                        {% if p.link %}<a href="{{ p.link }}" target="_blank" rel="noopener">Live demo ↗</a>{% endif %}
+                        {% if p.doc_link %}<a href="{{ p.doc_link }}" target="_blank" rel="noopener">{{ p.doc_label or 'Read the deck' }} ↗</a>{% endif %}
+                        {% for extra in p.more_links or [] %}{% if extra.href != p.doc_link %}<a href="{{ extra.href }}" target="_blank" rel="noopener">{{ extra.label }} ↗</a>{% endif %}{% endfor %}
+                    </p>
+                    {% if p.link_note %}<p class="panel__note">{{ p.link_note }}</p>{% endif %}
+                </div>
+            </article>
+            {% endfor %}
         </div>
     </section>
-    <!-- ABOUT & CONTACT -->
-    <section class="about-contact" id="about">
-        <div class="container">
-        <div class="about">
-            <h2 class="case-files__label">About</h2>
-            <p>
-                I'm a BTech CSE graduate from Parul University (Apr 2025) who thinks in systems. I'm drawn to the gap between 
-                what users intend to do and what they actually do — and I work backwards 
-                from behavior to find out why products fail them.
-            </p>
-            <p>
-                My work lives at the intersection of behavioral economics and product 
-                design. I write PRDs to practice structured thinking, run teardowns to 
-                train my eye, and build data tools to stay close to signals.
-            </p>
-            <p>
-                The PM I'm becoming: one who treats user behavior as the spec, not 
-                the variable.
-            </p>
-            <p class="interests"><span class="interests__label">Interests:</span> Behavioral economics, habit formation, 0→1 products</p>
-        </div>
+    {% endif %}
+    {% endfor %}
 
-        <nav class="contact" aria-labelledby="contact-heading">
-            <h2 id="contact-heading" class="case-files__label">Contact</h2>
-            <ul class="contact__links">
-                <li><a href="https://www.linkedin.com/in/astha-purohit/" target="_blank" rel="noopener">LinkedIn</a></li>
-                <li><a href="https://github.com/asthapurohit" target="_blank" rel="noopener">GitHub</a></li>
-                <li><a href="mailto:asthapurohit510@gmail.com">Email</a></li>
-                <li><a href="https://substack.com/@asthadiaries" target="_blank" rel="noopener">Substack</a></li>
-                <li><a href="/AsthaPurohit_Resume.pdf" target="_blank" rel="noopener">Resume</a></li>
-            </ul>
-        </nav>
-        <p class="site-footer-note">Built by Astha Purohit · {{ year }}</p>
+    {% if now_building %}
+    <section class="track track--white" aria-labelledby="track-now">
+        <header class="track__head">
+            <h3 class="track__name" id="track-now">Now building</h3>
+            <p class="track__desc">{{ now_building.role }}, {{ now_building.year }}</p>
+        </header>
+        <div class="track__items">
+            <article class="panel">
+                <div class="panel__body">
+                    <p class="panel__status">{{ now_building.tag }}</p>
+                    <h4 class="panel__title">{{ now_building.title }}</h4>
+                    {% for line in now_building.narrative %}<p class="panel__deck">{{ line }}</p>{% endfor %}
+                    <p class="panel__meta">{{ now_building.stack }}</p>
+                </div>
+            </article>
         </div>
     </section>
+    {% endif %}
+</section>
 
-</body>
-</html>
+<!-- EXPERIENCE -->
+<section class="exp" id="experience" aria-labelledby="exp-title">
+    <h2 class="exp__title" id="exp-title">Experience</h2>
+    <ol class="exp__list">
+        {% for e in experience %}
+        <li class="exp__row{% if loop.first %} exp__row--now{% endif %}">
+            <span class="exp__when">{{ e.when }}</span>
+            <span class="exp__what"><strong>{{ e.role }}</strong>, {{ e.org }}</span>
+            <span class="exp__note">{{ e.note }}</span>
+        </li>
+        {% endfor %}
+    </ol>
+</section>
+
+<!-- ABOUT & CONTACT -->
+<section class="about" id="about" aria-labelledby="about-title">
+    <div class="about__text">
+        <h2 class="about__title" id="about-title">About</h2>
+        <p>I'm Astha, a computer science graduate from Parul University (2025) and a NextLeap Top Fellow. I've built tools for an 11-truck cement fleet, a plastics manufacturer and 50+ people at L&amp;T, and written PRDs and teardowns for Goodreads, ChatGPT and card checkout in India.</p>
+        <p>I usually start by looking at how the work is done today, often in WhatsApp chats and Excel sheets, and build around that. I prototype with AI coding tools, so I can put a working version in front of users early.</p>
+        <p class="about__interests">Interests: behavioural economics, habit formation, 0→1 products.</p>
+    </div>
+    <div class="contact">
+        <p class="contact__big">Open to PM roles</p>
+        <p class="contact__sub">B2B SaaS, AI products and fintech. Based in Bangalore, working remotely.</p>
+        <ul class="contact__links">
+            <li><a href="mailto:asthapurohit510@gmail.com">Email</a></li>
+            <li><a href="https://www.linkedin.com/in/astha-purohit-bb3804290" target="_blank" rel="noopener">LinkedIn ↗</a></li>
+            <li><a href="https://github.com/asthapurohit" target="_blank" rel="noopener">GitHub ↗</a></li>
+            <li><a href="https://substack.com/@asthadiaries" target="_blank" rel="noopener">Substack ↗</a></li>
+            <li><a href="/AsthaPurohit_Resume.pdf" target="_blank" rel="noopener">Resume ↗</a></li>
+        </ul>
+        <p class="contact__mail">asthapurohit510@gmail.com</p>
+    </div>
+</section>
+{% endblock %}

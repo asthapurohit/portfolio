@@ -1,179 +1,111 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ project.title }} — Astha Purohit</title>
-    <meta name="description" content="{{ project.deck }}">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Lato:wght@400&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/style.css">
-</head>
-<body>
+{% extends "base.html" %}
+{% block title %}{{ project.title }}, a case study by Astha Purohit{% endblock %}
+{% block meta %}<meta name="description" content="{{ project.deck }}">{% endblock %}
+{% block body_class %}case track--{{ track.color if track else 'white' }}{% endblock %}
+{% block content %}
 
-<header class="site-header">
-    <div class="container">
-        <a class="logo" href="/" aria-label="Astha Purohit, home">AP</a>
-        <nav class="nav-links" aria-label="Main">
-            <a href="/#work">Work</a>
-            <a href="/#about">About</a>
-            <a href="/thoughts">Thoughts</a>
-            <a href="/AsthaPurohit_Resume.pdf" target="_blank" rel="noopener" class="nav-resume">Resume ↗</a>
-        </nav>
+{% macro facts(items) %}
+<dl class="facts">
+    {% for item in items if item.text or show_todos %}
+    <div>
+        <dt>{{ item.label }}</dt>
+        <dd>
+            {% if item.text %}<p>{{ item.text }}</p>{% endif %}
+            {% if item.todo and show_todos %}<p class="todo">TODO: {{ item.todo }}</p>{% endif %}
+        </dd>
     </div>
-</header>
+    {% endfor %}
+</dl>
+{% endmacro %}
+{% macro todo(text) %}{% if text and show_todos %}<p class="todo">TODO: {{ text }}</p>{% endif %}{% endmacro %}
 
-<main class="case-study">
-    <div class="container">
-        <p class="case-study__back">
-            <a href="/#work" class="case-chapter__cta">← Back to work</a>
+<article class="study">
+    <header class="study__head">
+        <p class="study__back"><a href="/#{{ project.slug }}">← Back to work</a></p>
+        <p class="study__tags">
+            {% if track %}<span class="sticker sticker--sm">{{ track.name }}</span>{% endif %}
+            {% if project.status %}<span class="study__status">{{ project.status }}</span>{% endif %}
         </p>
+        <h1 class="study__title">{{ project.title }}</h1>
+        <p class="study__deck">{{ project.deck }}</p>
+        <dl class="study__meta">
+            <div><dt>Role</dt><dd>{{ project.role }}</dd></div>
+            {% if project.stack %}<div><dt>Stack</dt><dd>{{ project.stack }}</dd></div>{% endif %}
+            <div><dt>Year</dt><dd>{{ project.year }}</dd></div>
+        </dl>
+    </header>
 
-        <header class="case-study__header">
-            {% if project.tag %}
-            <span class="case-chapter__tag">{{ project.tag }}</span>
-            {% endif %}
-            <h1 class="case-chapter__title">{{ project.title }}</h1>
-            <p class="case-chapter__deck">{{ project.deck }}</p>
-            <div class="case-chapter__meta">
-                <div class="case-chapter__meta-row">
-                    <span class="case-chapter__meta-label">Role</span>
-                    <span class="case-chapter__meta-value">{{ project.role }}</span>
-                </div>
-                {% if project.stack %}
-                <div class="case-chapter__meta-row">
-                    <span class="case-chapter__meta-label">Stack</span>
-                    <span class="case-chapter__meta-value">{{ project.stack }}</span>
-                </div>
-                {% endif %}
-                <div class="case-chapter__meta-row">
-                    <span class="case-chapter__meta-label">Year</span>
-                    <span class="case-chapter__meta-value">{{ project.year }}</span>
-                </div>
-            </div>
-        </header>
+    {% if project.cover_metric %}
+    <section class="study__figure" aria-label="Key figure">
+        <p class="study__num">{{ project.cover_metric }}</p>
+        <p class="study__num-label">{{ project.cover_label }}</p>
+    </section>
+    {% endif %}
 
-        <section class="case-study__section" aria-labelledby="tldr-heading">
-            <h2 id="tldr-heading" class="case-files__label">TL;DR</h2>
-            <dl class="case-study__facts">
-                {% for item in study.tldr %}
-                <div>
-                    <dt>{{ item.label }}</dt>
-                    <dd>
-                        {% if item.text %}<p class="case-narrative">{{ item.text }}</p>{% endif %}
-                        {% if item.todo %}<p class="case-chapter__note">TODO: {{ item.todo }}</p>{% endif %}
-                    </dd>
-                </div>
-                {% endfor %}
-            </dl>
-        </section>
+    <section class="study__sec" aria-labelledby="s-tldr">
+        <h2 id="s-tldr">In short</h2>
+        {{ facts(study.tldr) }}
+    </section>
 
-        <section class="case-study__section" aria-labelledby="context-heading">
-            <h2 id="context-heading" class="case-files__label">Context &amp; problem</h2>
-            <div class="case-study__body">
-                {% for paragraph in study.context %}
-                <p class="case-narrative">{{ paragraph }}</p>
-                {% endfor %}
-            </div>
-        </section>
+    <section class="study__sec" aria-labelledby="s-context">
+        <h2 id="s-context">Context and problem</h2>
+        {% for p in study.context %}<p>{{ p }}</p>{% endfor %}
+    </section>
 
-        <section class="case-study__section" aria-labelledby="research-heading">
-            <h2 id="research-heading" class="case-files__label">Research</h2>
-            <dl class="case-study__facts">
-                {% for item in study.research %}
-                <div>
-                    <dt>{{ item.label }}</dt>
-                    <dd>
-                        {% if item.text %}<p class="case-narrative">{{ item.text }}</p>{% endif %}
-                        {% if item.todo %}<p class="case-chapter__note">TODO: {{ item.todo }}</p>{% endif %}
-                    </dd>
-                </div>
-                {% endfor %}
-            </dl>
-        </section>
+    <section class="study__sec" aria-labelledby="s-research">
+        <h2 id="s-research">Research</h2>
+        {{ facts(study.research) }}
+    </section>
 
-        <section class="case-study__section" aria-labelledby="insight-heading">
-            <h2 id="insight-heading" class="case-files__label">Key insight</h2>
-            <blockquote class="case-pullquote">
-                <p>{{ study.insight }}</p>
-            </blockquote>
-        </section>
+    <section class="study__quote" aria-labelledby="s-insight">
+        <h2 id="s-insight">Key insight</h2>
+        <blockquote><p>{{ study.insight }}</p></blockquote>
+    </section>
 
-        <section class="case-study__section" aria-labelledby="solution-heading">
-            <h2 id="solution-heading" class="case-files__label">Solution &amp; key decisions</h2>
-            <div class="case-study__body">
-                {% for paragraph in study.solution %}
-                <p class="case-narrative">{{ paragraph }}</p>
-                {% endfor %}
-                <h3 class="case-study__subhead">What I chose not to build</h3>
-                {% for paragraph in study.not_built %}
-                <p class="case-narrative">{{ paragraph }}</p>
-                {% endfor %}
-                {% if study.not_built_todo %}
-                <p class="case-chapter__note">TODO: {{ study.not_built_todo }}</p>
-                {% endif %}
-            </div>
-        </section>
+    <section class="study__sec" aria-labelledby="s-solution">
+        <h2 id="s-solution">Solution and key decisions</h2>
+        {% for p in study.solution %}<p>{{ p }}</p>{% endfor %}
+        {% if study.not_built or (show_todos and study.not_built_todo) %}
+        <h3>What I chose not to build</h3>
+        {% for p in study.not_built %}<p>{{ p }}</p>{% endfor %}
+        {{ todo(study.not_built_todo) }}
+        {% endif %}
+    </section>
 
-        <section class="case-study__section" aria-labelledby="metrics-heading">
-            <h2 id="metrics-heading" class="case-files__label">Metrics</h2>
-            <div class="case-study__body">
-                {% for paragraph in study.metrics %}
-                <p class="case-narrative">{{ paragraph }}</p>
-                {% endfor %}
-                {% if study.metrics_figure %}
-                <p class="case-narrative">{{ study.metrics_figure.metric }} — {{ study.metrics_figure.label }}</p>
-                {% endif %}
-                {% if study.metrics_todo %}
-                <p class="case-chapter__note">TODO: {{ study.metrics_todo }}</p>
-                {% endif %}
-            </div>
-        </section>
+    {% if study.metrics or (show_todos and study.metrics_todo) %}
+    <section class="study__sec" aria-labelledby="s-metrics">
+        <h2 id="s-metrics">Metrics</h2>
+        {% for p in study.metrics %}<p>{{ p }}</p>{% endfor %}
+        {{ todo(study.metrics_todo) }}
+    </section>
+    {% endif %}
 
-        <section class="case-study__section" aria-labelledby="tradeoffs-heading">
-            <h2 id="tradeoffs-heading" class="case-files__label">Trade-offs &amp; what's next</h2>
-            <div class="case-study__body">
-                {% for paragraph in study.tradeoffs %}
-                <p class="case-narrative">{{ paragraph }}</p>
-                {% endfor %}
-                {% if study.tradeoffs_todo %}
-                <p class="case-chapter__note">TODO: {{ study.tradeoffs_todo }}</p>
-                {% endif %}
-            </div>
-        </section>
+    {% if study.tradeoffs or (show_todos and study.tradeoffs_todo) %}
+    <section class="study__sec" aria-labelledby="s-trade">
+        <h2 id="s-trade">Trade-offs and what's next</h2>
+        {% for p in study.tradeoffs %}<p>{{ p }}</p>{% endfor %}
+        {{ todo(study.tradeoffs_todo) }}
+    </section>
+    {% endif %}
 
-        <section class="case-study__section" aria-labelledby="links-heading">
-            <h2 id="links-heading" class="case-files__label">Links</h2>
-            <dl class="case-study__facts">
-                {% for link in study.links %}
-                <div>
-                    <dt>{{ link.label }}</dt>
-                    <dd>
-                        {% if link.href %}
-                        <a href="{{ link.href }}" class="case-chapter__cta" target="_blank" rel="noopener">{{ link.label }} ↗</a>
-                        {% if link.note %}
-                        <p class="case-chapter__note">{{ link.note }}</p>
-                        {% endif %}
-                        {% else %}
-                        <p class="case-chapter__note">TODO: {{ link.todo }}</p>
-                        {% endif %}
-                    </dd>
-                </div>
-                {% endfor %}
-            </dl>
-        </section>
+    {% set live_links = study.links | selectattr('href') | list %}
+    {% if live_links or (show_todos and study.links) %}
+    <section class="study__sec" aria-labelledby="s-links">
+        <h2 id="s-links">Links</h2>
+        <ul class="study__links">
+            {% for link in study.links if link.href or show_todos %}
+            <li>
+                {% if link.href %}<a href="{{ link.href }}" target="_blank" rel="noopener">{{ link.label }} ↗</a>{% if link.note %} <span class="note">{{ link.note }}</span>{% endif %}
+                {% else %}<span class="todo">{{ link.label }}: TODO: {{ link.todo }}</span>{% endif %}
+            </li>
+            {% endfor %}
+        </ul>
+    </section>
+    {% endif %}
 
-        <nav class="case-study__pager" aria-label="Other case studies">
-            {% if previous_case %}
-            <a href="/work/{{ previous_case.slug }}" class="case-chapter__cta">← {{ previous_case.title }}</a>
-            {% endif %}
-            {% if next_case %}
-            <a href="/work/{{ next_case.slug }}" class="case-chapter__cta case-study__next">{{ next_case.title }} →</a>
-            {% endif %}
-        </nav>
-    </div>
-</main>
-
-</body>
-</html>
+    <nav class="study__pager" aria-label="Other case studies">
+        {% if previous_case %}<a href="/work/{{ previous_case.slug }}">← {{ previous_case.title }}</a>{% else %}<span></span>{% endif %}
+        {% if next_case %}<a href="/work/{{ next_case.slug }}">{{ next_case.title }} →</a>{% endif %}
+    </nav>
+</article>
+{% endblock %}
