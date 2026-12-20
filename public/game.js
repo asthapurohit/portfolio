@@ -1,6 +1,7 @@
 /* Ship It: a tiny pixel game for the hero handheld.
    Run, jump the bugs, collect lightbulbs (ideas).
-   Space / Up / W / Enter, the A button, or a tap on the screen to jump. */
+   Jump: the A button, Space / Up / W / Enter, or a tap on the screen.
+   B pauses and resumes. Start also pauses. */
 (function () {
   var root = document.querySelector('[data-game]');
   if (!root) return;
@@ -187,7 +188,7 @@
 
   canvas.addEventListener('pointerdown', function (e) { e.preventDefault(); canvas.focus({ preventScroll: true }); action(); });
   root.querySelector('[data-a]').addEventListener('click', action);
-  root.querySelector('[data-b]').addEventListener('click', action);
+  root.querySelector('[data-b]').addEventListener('click', function () { if (mode === 'play') togglePause(); });
   root.querySelector('[data-start]').addEventListener('click', togglePause);
   root.addEventListener('keydown', function (e) {
     if (e.target.tagName === 'BUTTON' && (e.key === 'Enter' || e.key === ' ')) return; // buttons handle their own keys
