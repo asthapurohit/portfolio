@@ -28,6 +28,7 @@ Colour encodes the work track everywhere: panel corner brackets, track names, me
 
 - **Nav:** floating white pill, fixed; hides on scroll down, returns on scroll up or focus.
 - **Hero:** huge uppercase headline (left), the WhatsApp → trip "parse" demo card (right), then draggable stickers with real numbers only.
+- **Cinema:** three full-screen scenes, one per track colour, each a giant real number with a one-line label and a case-study link. With motion they pin and play on scroll: letterbox bars close in, each scene wipes up over the last, the number zooms out from depth and pillars rise. Without motion they are three plain full-colour sections.
 - **Manifesto:** black band; words light up as it scrolls past.
 - **Work:** black band with a faint horizontal grid. One `section.track` per entry in `TRACKS` (`case_files.py`): sticky track name and description on the left, `article.panel`s on the right (screenshot or key metric, status, title, deck, meta, links). Then "Now building".
 - **About + contact:** text left, black contact card right.
@@ -35,7 +36,7 @@ Colour encodes the work track everywhere: panel corner brackets, track names, me
 
 ## 4) Motion (public/motion.js)
 
-Signature moment: the hero parse demo (~3 s, with a Replay button). Also: headline line reveal, stickers drop in and can be dragged, scroll-lit manifesto, panels frame in with corner brackets, plain-number metrics count up, Work title drifts on scroll.
+Signature moments: the hero parse demo (~3 s, with a Replay button) and the cinema scenes. Also: hero parallax exit, headline line reveal, stickers drop in and can be dragged, scroll-lit manifesto, panels frame in with corner brackets, plain-number metrics count up, Work title drifts on scroll.
 
 Rules: transforms and opacity only; everything is wrapped in `gsap.matchMedia('(prefers-reduced-motion: no-preference)')`; without JS or with reduced motion every element shows its final state (the HTML ships final state, JS hides it first). Don't add motion that isn't one of the above without a reason.
 

@@ -108,6 +108,34 @@ mark { background: none; color: inherit; }
   .hero { grid-template-columns: minmax(0, 1fr); min-height: 0; padding-top: 104px; }
 }
 
+/* CINEMA */
+.cine { position: relative; overflow: hidden; background: var(--night); }
+.scene { position: relative; isolation: isolate; min-height: 100svh; display: grid; align-items: center; overflow: hidden; padding: 120px var(--gutter); background: var(--sc); color: var(--ink); }
+.scene--orange { --sc: var(--orange); }
+.scene--blue { --sc: var(--blue); color: var(--paper); }
+.scene--magenta { --sc: var(--magenta); }
+.scene__inner { position: relative; z-index: 2; max-width: var(--max); width: 100%; margin: 0 auto; }
+.scene__tag { margin: 0 0 12px; }
+.scene__tag .sticker { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.scene__num { font-family: var(--display); font-weight: 900; line-height: 0.8; letter-spacing: -0.02em; margin: 0;
+  font-size: clamp(120px, 25vw, 400px); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.scene__label { font-size: clamp(22px, 2.6vw, 34px); font-weight: 500; line-height: 1.2; max-width: 24ch; margin: 24px 0 16px; }
+.scene__who { margin: 0; }
+.scene__who a { font-weight: 600; text-underline-offset: 4px; display: inline-block; padding: 8px 0; }
+.scene--blue :focus-visible, .scene--blue .scene__who a:focus-visible { outline-color: var(--paper); }
+.scene :focus-visible { outline-color: var(--ink); }
+.pillars { position: absolute; left: 0; right: 0; bottom: 0; height: 70%; display: flex; align-items: flex-end; justify-content: space-between; padding: 0 3vw; pointer-events: none; }
+.pillars i { width: 9%; height: var(--h); background: rgba(0, 0, 0, 0.16); border-radius: 2px 2px 0 0; }
+.scene--blue .pillars i { background: rgba(0, 0, 0, 0.22); }
+.cine__bar { display: none; }
+/* Only while the scroll sequence runs (motion.js adds .is-live) */
+.cine.is-live { height: 100svh; }
+.cine.is-live .scene { position: absolute; inset: 0; }
+.cine.is-live .cine__bar { display: block; position: absolute; left: 0; right: 0; height: 9vh; background: var(--night); z-index: 5; transform: scaleY(0); }
+.cine.is-live .cine__bar--top { top: 0; transform-origin: top; }
+.cine.is-live .cine__bar--bottom { bottom: 0; transform-origin: bottom; }
+@media (max-width: 640px) { .pillars i { width: 11%; } .scene__num { font-size: clamp(96px, 30vw, 200px); } }
+
 /* MANIFESTO */
 .manifesto { background: var(--night); color: var(--night-text); padding: clamp(96px, 14vw, 180px) var(--gutter); }
 .manifesto__text { margin: 0 auto; font-family: var(--display); font-weight: 700; text-transform: uppercase;

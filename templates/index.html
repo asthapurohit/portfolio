@@ -44,6 +44,29 @@
     <p class="stickers__hint" data-drag-hint hidden>The stickers move. Drag them.</p>
 </section>
 
+<!-- CINEMA: three full-screen scenes, one per work track. With motion they pin and
+     play as you scroll; without it they are three plain full-colour sections. -->
+<section class="cine" data-cine aria-label="Three numbers from my work">
+    <div class="cine__bar cine__bar--top" aria-hidden="true"></div>
+    <div class="cine__bar cine__bar--bottom" aria-hidden="true"></div>
+    {% set scenes = [
+        {'c': 'orange', 'num': '237', 'label': 'trips traced to find the loss hiding in a cement fleet’s monthly books.', 'who': 'Fleet Desk', 'track': 'B2B & operations', 'href': '/work/fleet-desk'},
+        {'c': 'blue', 'num': '1,499', 'label': 'real app reviews turned into a weekly brief a PM can act on in under 30 seconds.', 'who': 'Groww Weekly Review Pulse', 'track': 'AI products', 'href': '/work/groww-weekly-review-pulse'},
+        {'c': 'magenta', 'num': '7 → 2', 'label': 'steps to log your reading, in my Goodreads Quick Log PRD.', 'who': 'Goodreads Quick Log', 'track': 'Product strategy', 'href': '/work/goodreads-quick-log'},
+    ] %}
+    {% for s in scenes %}
+    <div class="scene scene--{{ s.c }}">
+        <div class="pillars" aria-hidden="true">{% for h in [38, 62, 46, 80, 54, 70, 42] %}<i style="--h:{{ h }}%"></i>{% endfor %}</div>
+        <div class="scene__inner">
+            <p class="scene__tag"><span class="sticker sticker--sm">{{ s.track }}</span></p>
+            <p class="scene__num">{{ s.num }}</p>
+            <p class="scene__label">{{ s.label }}</p>
+            <p class="scene__who"><a href="{{ s.href }}">{{ s.who }}: read the case study</a></p>
+        </div>
+    </div>
+    {% endfor %}
+</section>
+
 <!-- MANIFESTO: words light up as you scroll past -->
 <section class="manifesto" aria-label="How I work">
     <p class="manifesto__text" data-litup>
