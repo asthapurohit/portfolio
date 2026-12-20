@@ -40,6 +40,10 @@ Signature moments: the hero parse demo (~3 s, with a Replay button) and the cine
 
 Rules: transforms and opacity only; everything is wrapped in `gsap.matchMedia('(prefers-reduced-motion: no-preference)')`; without JS or with reduced motion every element shows its final state (the HTML ships final state, JS hides it first). Don't add motion that isn't one of the above without a reason.
 
+### Custom cursor
+
+On devices with a mouse only (`(hover: hover) and (pointer: fine)`), a white dot plus a trailing ring replace the arrow, drawn with `mix-blend-mode: difference` so they show on every background. The ring grows over links and buttons; over an element with `data-cursor="Word"` it fills and shows that word (Drag on stickers, Open on project panels, Replay on the parse card). Each word must match what a click does there. With reduced motion the ring doesn't trail. Touch devices keep the normal behaviour.
+
 ## 5) Data (`case_files.py`)
 
 Each project needs `track` (`b2b` | `ai` | `strategy`). Optional `status` (e.g. "Paused · not deployed") shows above the title. `cover_metric` longer than 4 characters is set smaller. Everything else as before: `case_page: False` items have no `/work/<slug>` page; every item with a case page needs a branch in `case_sections()`.
