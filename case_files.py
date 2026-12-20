@@ -2,6 +2,18 @@
 #   more_links  extra links shown after the main one, e.g. [{'label': 'Deck', 'href': '/x.pdf'}]
 #   doc_link    the PRD, teardown or case study file (PDFs live in public/), with doc_label
 #   case_page   False when the doc itself is the write-up, so there's no /work/<slug> page
+# Experience, newest first. Only facts the owner has confirmed; leave a date out rather than guess it.
+EXPERIENCE = [
+    {'when': 'Now', 'role': 'Associate Product Manager', 'org': 'CWI Studio', 'note': 'Startup, remote.'},
+    {'when': '2026', 'role': 'Freelance product builder', 'org': 'Two Gujarat businesses',
+     'note': 'Fleet Desk for an 11-truck cement fleet and Order Desk for a plastics manufacturer.'},
+    {'when': '2026', 'role': 'PM Fellow, Top Fellow', 'org': 'NextLeap', 'note': 'Scored 223.13 of 300 against a 208.57 cutoff.'},
+    {'when': 'Jan–May 2024', 'role': 'Full stack developer intern', 'org': 'Larsen & Toubro (L&T)',
+     'note': 'Shipped an internal issue tracker used daily by 50+ people across 5 projects.'},
+    {'when': '2025', 'role': 'B.Tech, Computer Science', 'org': 'Parul University',
+     'note': 'Also Placement Coordinator: placements for 200+ students and 20+ companies.'},
+]
+
 # Work tracks, in homepage order. The colour marks the track everywhere on the site.
 TRACKS = [
     {'key': 'b2b', 'name': 'B2B & operations', 'color': 'orange',

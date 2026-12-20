@@ -31,6 +31,7 @@ Colour encodes the work track everywhere: panel corner brackets, track names, me
 - **Spotlight:** black band featuring the flagship (Fleet Desk): status, title, three numbers, orange button to the case study, and the WhatsApp → trip demo card, which plays once when scrolled into view.
 - **Cinema:** three full-screen scenes, one per track colour, each a giant real number with a one-line label and a case-study link. With motion they pin and play on scroll: letterbox bars close in, each scene wipes up over the last, the number zooms out from depth and pillars rise. Without motion they are three plain full-colour sections.
 - **Work:** black band with a faint horizontal grid. One `section.track` per entry in `TRACKS` (`case_files.py`): sticky track name and description on the left, `article.panel`s on the right (screenshot or key metric, status, title, deck, meta, links). Then "Now building".
+- **Experience:** `EXPERIENCE` in `case_files.py`, newest first; the current role gets a green dot. Leave a date out rather than guess it.
 - **About + contact:** text left, black contact card right.
 - **Case study:** 880px column, huge title, track sticker + status, key figure on black, sections with display headings, insight on a track-coloured block, prev/next.
 

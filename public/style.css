@@ -76,6 +76,7 @@ mark { background: none; color: inherit; }
 .nav__links a:hover, .nav__links a[aria-current] { background: rgba(0,0,0,0.07); }
 .nav__cta { background: var(--ink); color: var(--paper); }
 .nav__cta:hover { background: var(--blue); }
+@media (max-width: 460px) { .nav__about { display: none; } }
 @media (max-width: 520px) { .nav { padding-left: 14px; gap: 2px; } .nav__links a { padding: 10px 7px; font-size: 14px; } .nav__cta { padding: 10px 12px; font-size: 14px; } }
 
 /* Buttons */
@@ -331,6 +332,18 @@ mark { background: none; color: inherit; }
   .panel { grid-template-columns: minmax(0, 1fr); padding: 18px; }
   .panel__metric { border-right: 0; border-bottom: 1px solid rgba(255,255,255,0.12); padding: 0 0 16px; }
 }
+
+/* EXPERIENCE */
+.exp { max-width: var(--max); margin: 0 auto; padding: clamp(80px, 10vw, 130px) var(--gutter) 0; }
+.exp__title { font-family: var(--display); font-weight: 900; text-transform: uppercase; line-height: 0.88; font-size: clamp(56px, 7vw, 96px); margin: 0 0 28px; }
+.exp__list { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
+.exp__row { display: grid; grid-template-columns: 150px minmax(0, 5fr) minmax(0, 6fr); gap: 8px 28px; padding: 18px 0; border-bottom: 1px solid rgba(0,0,0,0.15); align-items: baseline; }
+.exp__when { font-weight: 600; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.exp__what { font-size: 19px; }
+.exp__note { color: var(--ink-2); }
+.exp__row--now .exp__when { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); }
+.exp__row--now .exp__when::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: #1DB954; box-shadow: 0 0 0 4px rgba(29,185,84,0.2); }
+@media (max-width: 760px) { .exp__row { grid-template-columns: minmax(0, 1fr); gap: 4px; } }
 
 /* ABOUT & CONTACT */
 .about { max-width: var(--max); margin: 0 auto; padding: clamp(80px, 10vw, 140px) var(--gutter) 40px;

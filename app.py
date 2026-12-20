@@ -10,7 +10,7 @@ import socket
 import os
 import time
 
-from case_files import CASE_FILES, NOW_BUILDING, TRACKS, TRACK_BY_KEY, case_sections
+from case_files import CASE_FILES, NOW_BUILDING, TRACKS, TRACK_BY_KEY, EXPERIENCE, case_sections
 
 app = Flask(__name__, static_folder='public', static_url_path='')
 
@@ -238,6 +238,7 @@ def home():
         case_files=CASE_FILES,
         now_building=NOW_BUILDING,
         tracks=TRACKS,
+        experience=EXPERIENCE,
     )
 
 

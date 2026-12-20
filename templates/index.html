@@ -11,7 +11,7 @@
             <span class="line"><span>chats to</span></span>
             <span class="line"><span>working software.</span></span>
         </h1>
-        <p class="hero__lede">I'm Astha Purohit. I've built products for a truck fleet, a factory, an engineering team at L&amp;T and fintech app users. NextLeap Top Fellow, open to APM roles.</p>
+        <p class="hero__lede">I'm Astha Purohit, Associate Product Manager at CWI Studio, based in Bangalore. I've built products for a truck fleet, a factory, an engineering team at L&amp;T and fintech app users. NextLeap Top Fellow.</p>
         <p class="hero__actions">
             <a class="btn btn--ink" href="/work/fleet-desk">Start with Fleet Desk</a>
             <a class="btn" href="#work">See all work</a>
@@ -172,6 +172,20 @@
     {% endif %}
 </section>
 
+<!-- EXPERIENCE -->
+<section class="exp" id="experience" aria-labelledby="exp-title">
+    <h2 class="exp__title" id="exp-title">Experience</h2>
+    <ol class="exp__list">
+        {% for e in experience %}
+        <li class="exp__row{% if loop.first %} exp__row--now{% endif %}">
+            <span class="exp__when">{{ e.when }}</span>
+            <span class="exp__what"><strong>{{ e.role }}</strong>, {{ e.org }}</span>
+            <span class="exp__note">{{ e.note }}</span>
+        </li>
+        {% endfor %}
+    </ol>
+</section>
+
 <!-- ABOUT & CONTACT -->
 <section class="about" id="about" aria-labelledby="about-title">
     <div class="about__text">
@@ -182,7 +196,7 @@
     </div>
     <div class="contact">
         <p class="contact__big">Open to APM roles</p>
-        <p class="contact__sub">B2B SaaS, AI products and fintech.</p>
+        <p class="contact__sub">B2B SaaS, AI products and fintech. Based in Bangalore, working remotely.</p>
         <ul class="contact__links">
             <li><a href="mailto:asthapurohit510@gmail.com">Email</a></li>
             <li><a href="https://www.linkedin.com/in/astha-purohit-bb3804290" target="_blank" rel="noopener">LinkedIn ↗</a></li>
