@@ -9,9 +9,14 @@ import re
 import socket
 import time
 
-from case_files import CASE_FILES, NOW_BUILDING, case_sections
+from case_files import CASE_FILES, NOW_BUILDING, TRACKS, TRACK_BY_KEY, case_sections
 
 app = Flask(__name__, static_folder='public', static_url_path='')
+
+
+@app.context_processor
+def _site_context():
+    return {'year': datetime.now().year}
 
 SUBSTACK_RSS = "https://asthapurohit.substack.com/feed"
 RSS_TIMEOUT_SECONDS = 5
@@ -230,7 +235,7 @@ def home():
         "index.html",
         case_files=CASE_FILES,
         now_building=NOW_BUILDING,
-        year=datetime.now().year,
+        tracks=TRACKS,
     )
 
 
@@ -245,6 +250,7 @@ def thoughts():
         series=series,
         rest=rest,
         feed_ok=_rss_cache['ok'],
+        active='thoughts',
     )
 
 
@@ -261,6 +267,7 @@ def work_case(slug):
     return render_template(
         "case.html",
         project=project,
+        track=TRACK_BY_KEY.get(project.get('track')),
         study=case_sections(project),
         previous_case=previous_case,
         next_case=next_case,

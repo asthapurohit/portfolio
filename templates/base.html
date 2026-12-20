@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Astha Purohit, product manager{% endblock %}</title>
+    {% block meta %}<meta name="description" content="Astha Purohit builds products from how work actually happens: B2B operations, AI products and fintech. Open to APM roles.">{% endblock %}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body class="{% block body_class %}{% endblock %}">
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" data-nav>
+    <a class="nav__logo" href="/" aria-label="Astha Purohit, home">AP</a>
+    <nav class="nav__links" aria-label="Main">
+        <a href="/#work">Work</a>
+        <a href="/#about">About</a>
+        <a href="/thoughts"{% if active == 'thoughts' %} aria-current="page"{% endif %}>Thoughts</a>
+    </nav>
+    <a class="nav__cta" href="/AsthaPurohit_Resume.pdf" target="_blank" rel="noopener">Resume ↗</a>
+</header>
+
+<main id="main">
+{% block content %}{% endblock %}
+</main>
+
+<footer class="footer">
+    <p>Built by Astha Purohit, {{ year or '' }}</p>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/Draggable.min.js" defer></script>
+<script src="/motion.js" defer></script>
+</body>
+</html>

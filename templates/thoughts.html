@@ -1,101 +1,33 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Thoughts — Astha Purohit</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Lato:wght@400&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/style.css">
-</head>
-<body>
+{% extends "base.html" %}
+{% block title %}Thoughts, by Astha Purohit{% endblock %}
+{% block body_class %}thoughts{% endblock %}
+{% block content %}
 
-<header class="site-header">
-    <div class="container">
-        <a class="logo" href="/" aria-label="Astha Purohit, home">AP</a>
-        <nav class="nav-links" aria-label="Main">
-            <a href="/#work">Work</a>
-            <a href="/#about">About</a>
-            <a href="/thoughts" aria-current="page">Thoughts</a>
-            <a href="/AsthaPurohit_Resume.pdf" target="_blank" rel="noopener" class="nav-resume">Resume ↗</a>
-        </nav>
-    </div>
-</header>
+{% macro thought_row(post) %}
+<a href="{{ post.url }}" target="_blank" rel="noopener" class="post">
+    <span class="post__main">
+        {% if post.is_latest %}<span class="sticker sticker--sm s-magenta">Latest</span>{% endif %}
+        <span class="post__title">{{ post.title }}</span>
+        <span class="post__deck">{{ post.summary }}</span>
+    </span>
+    <span class="post__meta">{{ post.date }}{% if post.reading_time %}<br>{{ post.reading_time }} min{% endif %}</span>
+</a>
+{% endmacro %}
 
-<main class="thoughts-page-wrap">
-    <div class="container">
+<section class="page">
+    <h1 class="page__title">Thoughts</h1>
+    <p class="page__lede">Essays from Astha Diaries on Substack.</p>
 
-        <section class="thoughts-index" aria-labelledby="thoughts-title">
-            <h1 class="page-title" id="thoughts-title">Thoughts</h1>
+    {% if not feed_ok %}
+    <p class="page__note">The Substack feed could not load. <a href="https://substack.com/@asthadiaries" target="_blank" rel="noopener">Read Astha Diaries on Substack</a>.</p>
+    {% elif not posts %}
+    <p class="page__note">No posts in the feed yet. <a href="https://substack.com/@asthadiaries" target="_blank" rel="noopener">Read Astha Diaries on Substack</a>.</p>
+    {% else %}
+        {% if featured %}<h2 class="page__group">Featured</h2><div class="posts">{% for post in featured %}{{ thought_row(post) }}{% endfor %}</div>{% endif %}
+        {% if series %}<h2 class="page__group">Classism series</h2><div class="posts">{% for post in series %}{{ thought_row(post) }}{% endfor %}</div>{% endif %}
+        {% if rest %}{% if featured or series %}<h2 class="page__group">Posts</h2>{% endif %}<div class="posts">{% for post in rest %}{{ thought_row(post) }}{% endfor %}</div>{% endif %}
+    {% endif %}
 
-            {% macro thought_row(post) %}
-            <a href="{{ post.url }}" target="_blank" rel="noopener" class="thoughts-row">
-                <div class="thoughts-row__main">
-                    {% if post.is_latest %}
-                    <span class="thoughts-row__latest">Latest</span>
-                    {% endif %}
-                    <h3 class="thoughts-row__title">{{ post.title }}</h3>
-                    <p class="thoughts-row__deck">{{ post.summary }}</p>
-                </div>
-                <span class="thoughts-row__date">{{ post.date }}</span>
-                <span class="thoughts-row__read">{% if post.reading_time %}{{ post.reading_time }} min{% endif %}</span>
-            </a>
-            {% endmacro %}
-
-            <div class="thoughts-finder">
-                {% if not feed_ok %}
-                <p class="thoughts-feed-error">
-                    The Substack feed could not load.
-                    <a href="https://substack.com/@asthadiaries" target="_blank" rel="noopener" class="thoughts-index__substack">Read Astha Diaries on Substack</a>.
-                </p>
-                {% elif not posts %}
-                <p class="thoughts-feed-error">
-                    No posts in the feed yet.
-                    <a href="https://substack.com/@asthadiaries" target="_blank" rel="noopener" class="thoughts-index__substack">Read Astha Diaries on Substack</a>.
-                </p>
-                {% else %}
-
-                {% if featured %}
-                <h2 class="thoughts-group">Featured</h2>
-                <div class="thoughts-index__list">
-                    {% for post in featured %}
-                    {{ thought_row(post) }}
-                    {% endfor %}
-                </div>
-                {% endif %}
-
-                {% if series %}
-                <h2 class="thoughts-group">Classism Series</h2>
-                <div class="thoughts-index__list">
-                    {% for post in series %}
-                    {{ thought_row(post) }}
-                    {% endfor %}
-                </div>
-                {% endif %}
-
-                {% if rest %}
-                {% if featured or series %}
-                <h2 class="thoughts-group">Posts</h2>
-                {% endif %}
-                <div class="thoughts-index__list" id="thoughts-list">
-                    {% for post in rest %}
-                    {{ thought_row(post) }}
-                    {% endfor %}
-                </div>
-                {% endif %}
-                {% endif %}
-            </div>
-
-            <p class="thoughts-index__footer">
-                <a href="https://substack.com/@asthadiaries" target="_blank" rel="noopener" class="thoughts-index__substack">
-                    Astha Diaries on Substack ↗
-                </a>
-            </p>
-        </section>
-
-    </div>
-</main>
-
-</body>
-</html>
+    <p class="page__more"><a href="https://substack.com/@asthadiaries" target="_blank" rel="noopener">Astha Diaries on Substack ↗</a></p>
+</section>
+{% endblock %}

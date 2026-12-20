@@ -2,6 +2,17 @@
 #   more_links  extra links shown after the main one, e.g. [{'label': 'Deck', 'href': '/x.pdf'}]
 #   doc_link    the PRD, teardown or case study file (PDFs live in public/), with doc_label
 #   case_page   False when the doc itself is the write-up, so there's no /work/<slug> page
+# Work tracks, in homepage order. The colour marks the track everywhere on the site.
+TRACKS = [
+    {'key': 'b2b', 'name': 'B2B & operations', 'color': 'orange',
+     'desc': 'Real businesses and their workflows: a truck fleet, a factory and an enterprise internal tool.'},
+    {'key': 'ai', 'name': 'AI products', 'color': 'blue',
+     'desc': 'Products with an LLM at the core, live and usable.'},
+    {'key': 'strategy', 'name': 'Product strategy', 'color': 'magenta',
+     'desc': 'PRDs, teardowns and concepts across fintech and consumer apps.'},
+]
+TRACK_BY_KEY = {t['key']: t for t in TRACKS}
+
 CASE_FILES = [
     {
         'title': 'Fleet Desk',
