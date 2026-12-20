@@ -4,8 +4,68 @@
 #   case_page   False when the doc itself is the write-up, so there's no /work/<slug> page
 CASE_FILES = [
     {
+        'title': 'Fleet Desk',
+        'slug': 'fleet-desk',
+        'tag': 'B2B',
+        'track': 'b2b',
+        'deck': 'An AI operations desk for an 11-truck cement fleet: drivers keep reporting trips in Hinglish on WhatsApp, and the owner gets per-truck P&L, payroll and a list of what needs attention.',
+        'role': 'Freelance · discovery, product and build',
+        'stack': 'LLM parsing, React, Firebase · built with Claude as coding partner',
+        'year': '2026',
+        'status': 'Paused · not deployed',
+        'cover_metric': '29',
+        'cover_label': 'Odometer anomalies flagged in the first month',
+        'figure_label': 'B2B · SMB operations',
+        'narrative': [
+            'An 11-truck cement fleet ran on drivers’ Hinglish WhatsApp messages and an Excel sheet. When I traced 237 trips end to end, the owner’s monthly summary left out maintenance and driver salaries, so a month that looked profitable was actually a loss.',
+            'Instead of asking drivers to fill in forms, I started from how the work already happened: the WhatsApp messages. An LLM turns each message into a trip, then rules I defined calculate per-truck P&L and payroll from a single source of truth.',
+            'I then turned the agent into Fleet Desk, a multi-fleet web app. Each fleet’s data is private, with owner, editor and viewer access, and the home screen shows the month’s net profit and a “needs attention” list: trucks still out, likely entry mistakes and unpaid repairs.',
+        ],
+        'pullQuote': 'The costs weren’t missing from the business. They were falling out at the handoff.',
+    },
+    {
+        'title': 'Order Desk',
+        'slug': 'order-desk',
+        'tag': 'B2B',
+        'track': 'b2b',
+        'deck': 'An order-to-cash prototype for a plastics manufacturer: dealer orders on WhatsApp become an order book, the truck is checked item by item before billing, and overdue credit gets a drafted reminder.',
+        'role': 'Freelance · discovery, product and build',
+        'stack': 'LLM parsing, workflow automation · built with Claude as coding partner',
+        'year': '2026',
+        'status': 'Prototype · 1-month pilot scoped',
+        'cover_metric': 'Load → bill',
+        'cover_label': 'A bill can only be raised once the truck is loaded',
+        'figure_label': 'B2B · order-to-cash',
+        'narrative': [
+            'A plastic thermoware manufacturer took dealer orders on WhatsApp, often in Hinglish. I mapped the full order-to-payment flow, from order intake to loading, billing and credit collection, to find where delays and mistakes crept in.',
+            'The prototype reads each WhatsApp order into a product-matched order book, checks the order item by item while the truck is loaded, and only allows the bill once loading matches. It also tracks credit dues and drafts payment reminders.',
+            'I scoped a one-month pilot with three success measures, time per entry, errors caught and willingness to pay, and wrote a 12-page user guide for the team.',
+        ],
+        'pullQuote': 'Bill only what was actually loaded.',
+    },
+    {
+        'title': 'L&T Issue Tracker',
+        'slug': 'lt-issue-tracker',
+        'tag': 'B2B',
+        'track': 'b2b',
+        'deck': 'A 0-to-1 internal issue tracker for engineering and operations teams at Larsen & Toubro, adopted for daily use by 50+ people across 5 projects.',
+        'role': 'Full stack developer intern · 4-person Agile team',
+        'year': '2024',
+        'status': 'Shipped · internal tool',
+        'cover_metric': '~40 → <10',
+        'cover_label': 'Follow-up emails a week',
+        'figure_label': 'Enterprise · internal tool',
+        'narrative': [
+            'Engineering and operations teams across 5 projects were tracking issues by chasing each other over email.',
+            'With stakeholders, I prioritized 8 core features, starting with the ones that unblocked cross-team coordination. Before development, I mapped access needs for every role, so permissions matched real responsibilities.',
+            'Automated reminders, on creation, before the deadline and daily in the final 3 days, plus live status updates cut follow-up emails from about 40 a week to under 10.',
+        ],
+        'pullQuote': 'Teams didn’t need more email. They needed ownership and deadlines they could see.',
+    },
+    {
         'title': 'Blinkit Discovery Engine & Pehli Baar',
         'slug': 'blinkit-discovery-engine-pehli-baar',
+        'track': 'ai',
         'tag': 'Built',
         'deck': 'An AI research engine that found Blinkit shoppers re-order rather than browse, and Pehli Baar, a concept MVP that protects a shopper’s first order in a new category.',
         'role': 'NextLeap Fellowship',
@@ -29,6 +89,7 @@ CASE_FILES = [
     {
         'title': 'Spotify Review Analysis & Taste Bridge',
         'slug': 'spotify-review-analysis-taste-bridge',
+        'track': 'ai',
         'tag': 'Built',
         'deck': 'An AI review engine that surfaces why users get stuck in listening ruts — feeding directly into Unstick, the MVP that bridges them out of one.',
         'role': 'Product Builder',
@@ -53,6 +114,7 @@ CASE_FILES = [
     {
         'title': 'Groww Weekly Review Pulse',
         'slug': 'groww-weekly-review-pulse',
+        'track': 'ai',
         'tag': 'Built',
         'deck': 'AI dashboard that turns 1,499 real app reviews into a weekly brief any PM can act on in under 30 seconds.',
         'role': 'Solo Builder',
@@ -71,6 +133,7 @@ CASE_FILES = [
     {
         'title': 'HDFC MF FAQ Chatbot',
         'slug': 'hdfc-mf-faq-chatbot',
+        'track': 'ai',
         'tag': 'Built',
         'deck': 'A RAG-powered chatbot that makes dense mutual-fund documents conversational and accessible.',
         'role': 'Product Builder',
@@ -90,6 +153,7 @@ CASE_FILES = [
     {
         'title': 'Mastercard Checkout Teardown',
         'slug': 'mastercard-checkout-teardown',
+        'track': 'strategy',
         'tag': 'Teardown',
         'deck': 'Why paying online with a card in India feels slower than UPI — card details, tokenization and OTP waits — and three bets for Mastercard, led by passkeys.',
         'role': 'Independent',
@@ -104,6 +168,7 @@ CASE_FILES = [
     {
         'title': 'Passkeys for Card Checkout',
         'slug': 'passkeys-card-checkout',
+        'track': 'strategy',
         'tag': 'PRD',
         'deck': 'A PRD that picks up the teardown’s top bet: offer a passkey right after a successful OTP card payment, so the next payment takes one fingerprint instead of an SMS wait.',
         'role': 'Independent',
@@ -120,6 +185,7 @@ CASE_FILES = [
     {
         'title': 'First SIP',
         'slug': 'first-sip',
+        'track': 'strategy',
         'tag': 'Concept',
         'deck': 'A UX case study for first-time investors who finish KYC but never start a SIP: a goal-first start, a short fund list with visible criteria, and money shown in rupees rather than percentages.',
         'role': 'Independent',
@@ -134,6 +200,7 @@ CASE_FILES = [
     {
         'title': 'ChatGPT Voice Adoption',
         'slug': 'chatgpt-voice-adoption',
+        'track': 'strategy',
         'tag': 'PRD',
         'deck': 'A PRD for ChatGPT voice among Indian university students — habitual use near 11%, awareness near 95%.',
         'role': 'NextLeap Fellowship',
@@ -153,6 +220,7 @@ CASE_FILES = [
     {
         'title': 'Goodreads Quick Log',
         'slug': 'goodreads-quick-log',
+        'track': 'strategy',
         'tag': 'PRD',
         'deck': 'A PRD and teardown for Quick Log — a widget that cuts logging from 7 steps to 2.',
         'role': 'Independent',
@@ -444,6 +512,128 @@ def case_sections(project):
             ],
             'tradeoffs_todo': "add what's next.",
             'links': links,
+        }
+
+    if slug == 'fleet-desk':
+        return {
+            'tldr': [
+                {'label': 'Problem', **_text(
+                    'The owner’s monthly summary left out maintenance and driver salaries, so a month that looked '
+                    'profitable was actually a loss.'
+                )},
+                {'label': 'What I did', **_text(
+                    'Traced 237 trips, defined the P&L and payroll rules, and built an agent and then a multi-fleet app '
+                    'that start from drivers’ Hinglish WhatsApp messages.'
+                )},
+                {'label': 'Result', **_text(
+                    'Flagged 29 odometer anomalies in the first month, and payroll matched the fleet’s own sheet for '
+                    'every driver. The app is paused and not deployed.'
+                )},
+            ],
+            'context': [narrative[0]],
+            'research': [
+                {'label': 'Sources', **_text('Drivers’ WhatsApp trip messages and the fleet’s Excel records.')},
+                {'label': 'Sample size', **_text('237 trips across 11 trucks.')},
+                {'label': 'Method', **_text(
+                    'Traced every trip from message to monthly summary and reconciled the totals against the fleet’s '
+                    'own records, explaining each gap.'
+                )},
+            ],
+            'insight': quote,
+            'solution': [narrative[1], narrative[2]],
+            'not_built': [
+                'A driver app. Drivers already reported every trip on WhatsApp, so the product starts from those '
+                'messages instead of asking for a new habit.',
+                'Replacing Excel. The fleet kept its sheet, and Fleet Desk reconciled against it.',
+            ],
+            'not_built_todo': None,
+            'metrics': [
+                '29 odometer anomalies flagged in the first month.',
+                'AI-generated payroll checked until it matched the fleet’s existing sheet for every driver.',
+            ],
+            'metrics_figure': _figure(project),
+            'metrics_todo': None,
+            'tradeoffs': [
+                'How salary is counted, before or after advances and with or without the spare driver, is the '
+                'owner’s decision, not a software rule. Fleet Desk shows the difference instead of picking one.',
+                'I didn’t trust the LLM with money: every parsed trip goes through odometer and total checks before '
+                'it reaches P&L or payroll.',
+                'Status: paused and not deployed. A production launch still needs a security-rules test and a '
+                'backed-up production copy.',
+            ],
+            'tradeoffs_todo': None,
+            'links': [],
+        }
+
+    if slug == 'order-desk':
+        return {
+            'tldr': [
+                {'label': 'Problem', **_text(
+                    'Dealer orders arrived on WhatsApp in Hinglish, and delays and mistakes crept in between order '
+                    'intake, loading, billing and credit collection.'
+                )},
+                {'label': 'What I did', **_text(
+                    'Mapped the order-to-payment flow and built a prototype order book with load-before-bill checks '
+                    'and credit reminders.'
+                )},
+                {'label': 'Result', **_text(
+                    'A working prototype, a one-month pilot scoped with success measures, and a 12-page user guide.'
+                )},
+            ],
+            'context': [narrative[0]],
+            'research': [
+                {'label': 'Sources', **_text('Dealer WhatsApp orders and the team’s order, loading and billing steps.')},
+                {'label': 'Sample size', **_todo('add how many orders or dealers you studied.')},
+                {'label': 'Method', **_text(
+                    'Process mapping across order intake, loading, billing and credit collection to locate delays and errors.'
+                )},
+            ],
+            'insight': quote,
+            'solution': [narrative[1]],
+            'not_built': [],
+            'not_built_todo': 'add what you chose not to build and why.',
+            'metrics': [
+                'Pilot success measures: time per entry, errors caught, and willingness to pay.',
+            ],
+            'metrics_figure': None,
+            'metrics_todo': None,
+            'tradeoffs': [narrative[2]],
+            'tradeoffs_todo': 'add pilot results once it runs.',
+            'links': [],
+        }
+
+    if slug == 'lt-issue-tracker':
+        return {
+            'tldr': [
+                {'label': 'Problem', **_text(narrative[0])},
+                {'label': 'What I did', **_text(
+                    'Prioritized and shipped 8 core features with stakeholders, designed role-based permissions around '
+                    'real roles, and added automated reminders with live status.'
+                )},
+                {'label': 'Result', **_text(
+                    'Adopted daily by 50+ engineering and operations users across 5 projects. Follow-up emails fell '
+                    'from about 40 a week to under 10.'
+                )},
+            ],
+            'context': [narrative[0]],
+            'research': [
+                {'label': 'Sources', **_text('Observing how teams chased open issues, plus stakeholder input.')},
+                {'label': 'Sample size', **_text('50+ users across 5 projects.')},
+                {'label': 'Method', **_text('Mapped every role’s access needs before development began.')},
+            ],
+            'insight': quote,
+            'solution': [narrative[1], narrative[2]],
+            'not_built': [],
+            'not_built_todo': 'add what you chose not to build and why.',
+            'metrics': [
+                'Daily use by 50+ people across 5 projects.',
+                'Follow-up emails: about 40 a week down to under 10.',
+            ],
+            'metrics_figure': _figure(project),
+            'metrics_todo': None,
+            'tradeoffs': [],
+            'tradeoffs_todo': "add the trade-offs and what's next.",
+            'links': [],
         }
 
     raise KeyError(slug)
