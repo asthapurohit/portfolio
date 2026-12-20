@@ -5,9 +5,9 @@
 # Work tracks, in homepage order. The colour marks the track everywhere on the site.
 TRACKS = [
     {'key': 'b2b', 'name': 'B2B & operations', 'color': 'orange',
-     'desc': 'Real businesses and their workflows: a truck fleet, a factory and an enterprise internal tool.'},
+     'desc': 'Work for a truck fleet, a factory and an internal team at L&T.'},
     {'key': 'ai', 'name': 'AI products', 'color': 'blue',
-     'desc': 'Products with an LLM at the core, live and usable.'},
+     'desc': 'Products built on LLMs, each with a live demo.'},
     {'key': 'strategy', 'name': 'Product strategy', 'color': 'magenta',
      'desc': 'PRDs, teardowns and concepts across fintech and consumer apps.'},
 ]
@@ -20,10 +20,10 @@ CASE_FILES = [
         'tag': 'B2B',
         'track': 'b2b',
         'deck': 'An AI operations desk for an 11-truck cement fleet: drivers keep reporting trips in Hinglish on WhatsApp, and the owner gets per-truck P&L, payroll and a list of what needs attention.',
-        'role': 'Freelance · discovery, product and build',
-        'stack': 'LLM parsing, React, Firebase · built with Claude as coding partner',
+        'role': 'Freelance: research, product and build',
+        'stack': 'LLM parsing, React, Firebase. Built with Claude as coding partner.',
         'year': '2026',
-        'status': 'Paused · not deployed',
+        'status': 'Paused, not deployed',
         'cover_metric': '29',
         'cover_label': 'Odometer anomalies flagged in the first month',
         'figure_label': 'B2B · SMB operations',
@@ -32,7 +32,7 @@ CASE_FILES = [
             'Instead of asking drivers to fill in forms, I started from how the work already happened: the WhatsApp messages. An LLM turns each message into a trip, then rules I defined calculate per-truck P&L and payroll from a single source of truth.',
             'I then turned the agent into Fleet Desk, a multi-fleet web app. Each fleet’s data is private, with owner, editor and viewer access, and the home screen shows the month’s net profit and a “needs attention” list: trucks still out, likely entry mistakes and unpaid repairs.',
         ],
-        'pullQuote': 'The costs weren’t missing from the business. They were falling out at the handoff.',
+        'pullQuote': 'Costs were dropped when trip data moved from WhatsApp to the monthly summary.',
     },
     {
         'title': 'Order Desk',
@@ -40,10 +40,10 @@ CASE_FILES = [
         'tag': 'B2B',
         'track': 'b2b',
         'deck': 'An order-to-cash prototype for a plastics manufacturer: dealer orders on WhatsApp become an order book, the truck is checked item by item before billing, and overdue credit gets a drafted reminder.',
-        'role': 'Freelance · discovery, product and build',
-        'stack': 'LLM parsing, workflow automation · built with Claude as coding partner',
+        'role': 'Freelance: research, product and build',
+        'stack': 'LLM parsing, workflow automation. Built with Claude as coding partner.',
         'year': '2026',
-        'status': 'Prototype · 1-month pilot scoped',
+        'status': 'Prototype, 1-month pilot scoped',
         'cover_metric': 'Load → bill',
         'cover_label': 'A bill can only be raised once the truck is loaded',
         'figure_label': 'B2B · order-to-cash',
@@ -52,7 +52,7 @@ CASE_FILES = [
             'The prototype reads each WhatsApp order into a product-matched order book, checks the order item by item while the truck is loaded, and only allows the bill once loading matches. It also tracks credit dues and drafts payment reminders.',
             'I scoped a one-month pilot with three success measures, time per entry, errors caught and willingness to pay, and wrote a 12-page user guide for the team.',
         ],
-        'pullQuote': 'Bill only what was actually loaded.',
+        'pullQuote': 'The bill is raised only after the truck is loaded and checked.',
     },
     {
         'title': 'L&T Issue Tracker',
@@ -60,9 +60,9 @@ CASE_FILES = [
         'tag': 'B2B',
         'track': 'b2b',
         'deck': 'A 0-to-1 internal issue tracker for engineering and operations teams at Larsen & Toubro, adopted for daily use by 50+ people across 5 projects.',
-        'role': 'Full stack developer intern · 4-person Agile team',
+        'role': 'Full stack developer intern, 4-person Agile team',
         'year': '2024',
-        'status': 'Shipped · internal tool',
+        'status': 'Shipped, internal tool',
         'cover_metric': '~40 → <10',
         'cover_label': 'Follow-up emails a week',
         'figure_label': 'Enterprise · internal tool',
@@ -71,7 +71,7 @@ CASE_FILES = [
             'With stakeholders, I prioritized 8 core features, starting with the ones that unblocked cross-team coordination. Before development, I mapped access needs for every role, so permissions matched real responsibilities.',
             'Automated reminders, on creation, before the deadline and daily in the final 3 days, plus live status updates cut follow-up emails from about 40 a week to under 10.',
         ],
-        'pullQuote': 'Teams didn’t need more email. They needed ownership and deadlines they could see.',
+        'pullQuote': 'Automatic reminders and live status replaced most of the follow-up email.',
     },
     {
         'title': 'Blinkit Discovery Engine & Pehli Baar',
@@ -93,16 +93,16 @@ CASE_FILES = [
         'narrative': [
             'Part 1 of my NextLeap fellowship project: an AI research engine that collected 4,876 Blinkit reviews and posts from Google Play, Reddit and the App Store, kept the 1,582 that carried shopping-behavior signal, and sorted them into 11 themes.',
             'The finding: shoppers don’t browse Blinkit, they re-order. Convenience and habit reordering drew 649 labels and product quality distrust 397; discovery and recommendations drew just 40.',
-            'Discovery can’t be a browse mode bolted onto a reorder-first app. Pehli Baar lowers the risk of a first try instead: if a shopper’s first order in a new category isn’t right, they get a refund with one tap.',
+            'Because shoppers rarely browse, Pehli Baar lowers the risk of trying a new category instead: if a shopper’s first order in a new category isn’t right, they get a refund with one tap.',
         ],
-        'pullQuote': 'Users don’t browse Blinkit — they re-order it.',
+        'pullQuote': 'Reviews mentioned reordering 649 times and discovery 40 times.',
     },
     {
         'title': 'Spotify Review Analysis & Taste Bridge',
         'slug': 'spotify-review-analysis-taste-bridge',
         'track': 'ai',
         'tag': 'Built',
-        'deck': 'An AI review engine that surfaces why users get stuck in listening ruts — feeding directly into Unstick, the MVP that bridges them out of one.',
+        'deck': 'An AI review engine that finds why listeners get stuck replaying the same music, and Unstick, an MVP that builds a path from songs they know to new ones.',
         'role': 'Product Builder',
         'stack': 'React, Vite, Groq, Spotify API',
         'year': '2025',
@@ -115,19 +115,19 @@ CASE_FILES = [
         'doc_link': '/spotify-taste-bridge-deck.pdf',
         'preview_image': '/previews/spotify-taste-bridge.png',
         'narrative': [
-            'Users weren\'t asking for more recommendations — they were stuck in repeat-listening loops. I scraped App Store, Play Store, and Reddit reviews to find the root causes before designing anything.',
-            'The problem wasn\'t taste; it was habit. Discovery shouldn\'t reset what people already love — it should bridge from where they already are.',
-            'Unstick implements that thesis in one session: pick an activity, set a novelty dial, and get a five-track path from familiar to new. One nudge, one action, under thirty seconds — no full library reset.',
-            'Shipped the review engine and the Unstick MVP on Vercel with real review data and a graduation deck documenting the full product arc from signal to solution.',
+            'Reviews didn\'t ask for more recommendations. They described replaying the same songs. I scraped App Store, Play Store and Reddit reviews to find out why before designing anything.',
+            'Habit kept people in a rut more than taste did, so Unstick builds on music they already like instead of replacing it.',
+            'In Unstick you pick an activity, set a novelty dial and get a five-track path from familiar to new. It takes under thirty seconds and leaves your library alone.',
+            'I shipped the review engine and the Unstick MVP on Vercel with real review data, plus a graduation deck that covers the project from research to MVP.',
         ],
-        'pullQuote': 'The best discovery features don\'t reset taste — they bridge from where users already are.',
+        'pullQuote': 'Listeners were stuck on habit more than taste, so Unstick starts from music they already like.',
     },
     {
         'title': 'Groww Weekly Review Pulse',
         'slug': 'groww-weekly-review-pulse',
         'track': 'ai',
         'tag': 'Built',
-        'deck': 'AI dashboard that turns 1,499 real app reviews into a weekly brief any PM can act on in under 30 seconds.',
+        'deck': 'An AI dashboard that turns 1,499 Groww app reviews into a weekly brief a PM can read in under 30 seconds.',
         'role': 'Solo Builder',
         'stack': 'React, Groq, Gemini, Vercel',
         'year': '2026',
@@ -136,37 +136,37 @@ CASE_FILES = [
         'liveDomain': 'groww-weekly-pulse.vercel.app',
         'preview_image': '/previews/groww-weekly-pulse.png',
         'narrative': [
-            'PM teams drown in reviews. The job isn\'t to read them all — it\'s to surface what\'s actually broken. I scraped 1,499 real Groww reviews and built a pipeline that handles Hindi text, emoji-only posts, and one-word ratings.',
-            'Every Monday, the dashboard auto-refreshes: five themes, top actions, user quotes, and a ready-to-send team email. Zero manual steps after the initial build.',
+            'Product teams get more reviews than they can read. I scraped 1,499 Groww reviews and built a pipeline that handles Hindi text, emoji-only posts and one-word ratings.',
+            'Every Monday the dashboard refreshes itself with five themes, top actions, user quotes and a ready-to-send team email. After the first build it needs no manual steps.',
         ],
-        'pullQuote': 'Real reviews are messy. Keyword matching alone fails — the hardest part wasn\'t the AI, it was the data pipeline.',
+        'pullQuote': 'Hindi text, emoji-only posts and one-word reviews broke keyword matching, so most of the work went into the data pipeline.',
     },
     {
         'title': 'HDFC MF FAQ Chatbot',
         'slug': 'hdfc-mf-faq-chatbot',
         'track': 'ai',
         'tag': 'Built',
-        'deck': 'A RAG-powered chatbot that makes dense mutual-fund documents conversational and accessible.',
+        'deck': 'A RAG chatbot that answers questions about HDFC mutual fund documents in plain English.',
         'role': 'Product Builder',
         'stack': 'Python, RAG, Streamlit, LLM',
         'year': '2026',
         'link': 'https://hdfc-mf-faq.streamlit.app/',
         'liveUrl': 'https://hdfc-mf-faq.streamlit.app/',
         'liveDomain': 'hdfc-mf-faq.streamlit.app',
-        'link_note': "Hosted on Streamlit's free tier — it may take a moment to wake up.",
+        'link_note': "Hosted on Streamlit's free tier, so it may take a moment to wake up.",
         'preview_image': '/previews/hdfc-mf-faq.png',
         'narrative': [
-            'HDFC MF documentation is dense and hard to navigate — users can\'t find answers without reading entire PDFs. Financial products fail people not because they\'re complex, but because complexity is never translated.',
-            'I chunked and embedded FAQ documents, built a retrieval pipeline, and wrapped it in Streamlit so users can query in plain English. Next iteration: source citations per answer so trust isn\'t assumed.',
+            'HDFC MF documents are long and hard to search, so investors end up reading whole PDFs to answer one question.',
+            'I chunked and embedded FAQ documents, built a retrieval pipeline, and wrapped it in Streamlit so users can query in plain English. Next: show the source for each answer, so users can check it.',
         ],
-        'pullQuote': 'The best interface for complex information is a conversation, not a document.',
+        'pullQuote': 'Investors had to read whole PDFs to answer one question.',
     },
     {
         'title': 'Mastercard Checkout Teardown',
         'slug': 'mastercard-checkout-teardown',
         'track': 'strategy',
         'tag': 'Teardown',
-        'deck': 'Why paying online with a card in India feels slower than UPI — card details, tokenization and OTP waits — and three bets for Mastercard, led by passkeys.',
+        'deck': 'Why paying online with a card in India feels slower than UPI (card details, tokenization and OTP waits), and three bets for Mastercard, led by passkeys.',
         'role': 'Independent',
         'year': '2026',
         'figure_label': 'Teardown',
@@ -213,7 +213,7 @@ CASE_FILES = [
         'slug': 'chatgpt-voice-adoption',
         'track': 'strategy',
         'tag': 'PRD',
-        'deck': 'A PRD for ChatGPT voice among Indian university students — habitual use near 11%, awareness near 95%.',
+        'deck': 'A PRD for ChatGPT voice among Indian university students: about 95% know it exists, about 11% use it regularly.',
         'role': 'NextLeap Fellowship',
         'year': '2026',
         'cover_metric': '11% → 25%',
@@ -223,17 +223,17 @@ CASE_FILES = [
         'doc_label': 'Read the PRD',
         'narrative': [
             'Among Indian university students, awareness of ChatGPT voice is about 95%. Habitual usage stays near 11%.',
-            'The response is Whisper Mode, plus a Technical Trust Buffer.',
+            'The PRD proposes Whisper Mode and a Technical Trust Buffer.',
             'Success metrics: voice-to-query ratio from 11% to 25% in 90 days, L7 stickiness up 15% by day 90, and word error rate under 5% on technical terms.',
         ],
-        'pullQuote': 'Two root causes — social friction in shared spaces + performance distrust for STEM terms.',
+        'pullQuote': 'Two causes: students feel awkward speaking to it in shared spaces, and don’t trust it with STEM terms.',
     },
     {
         'title': 'Goodreads Quick Log',
         'slug': 'goodreads-quick-log',
         'track': 'strategy',
         'tag': 'PRD',
-        'deck': 'A PRD and teardown for Quick Log — a widget that cuts logging from 7 steps to 2.',
+        'deck': 'A PRD and teardown for Quick Log, a widget that cuts logging from 7 steps to 2.',
         'role': 'Independent',
         'year': '2026',
         'cover_metric': '+15%',
@@ -247,9 +247,9 @@ CASE_FILES = [
         'narrative': [
             '4 of 6 interviewees log their reading progress after the fact.',
             'Quick Log cuts that logging from 7 steps to 2.',
-            'The north star is DAU logging, up 15% year over year. The counter-metric — review conversion rate — is held flat.',
+            'The north star is DAU logging, up 15% year over year. The counter-metric, review conversion rate, is held flat.',
         ],
-        'pullQuote': 'The intent exists — the in-feed trigger is missing.',
+        'pullQuote': 'Readers want to log progress, but nothing in the feed prompts them to.',
     },
 ]
 
@@ -260,8 +260,8 @@ NOW_BUILDING = {
     'year': '2026–present',
     'stack': 'Python, SQL, Maps API',
     'narrative': [
-        'Small businesses in Indian urban markets lack reliable local demand signals. Surveys capture intent, not behavior.',
-        'Building a geo-analytics platform that infers demand from proxy signals: foot traffic, search velocity, review patterns.',
+        'Small businesses in Indian cities have no reliable data on local demand, and surveys only capture what people say they will do.',
+        'I’m building a geo-analytics platform that estimates demand from foot traffic, search trends and review patterns.',
     ],
 }
 
@@ -364,30 +364,29 @@ def case_sections(project):
         return {
             'tldr': [
                 {'label': 'Problem', **_text(
-                    "Users weren't asking for more recommendations — they were stuck in repeat-listening loops."
+                    "Reviews didn't ask for more recommendations. They described replaying the same songs."
                 )},
                 {'label': 'What I did', **_text(
-                    'I scraped App Store, Play Store, and Reddit reviews to find the root causes before designing anything. '
-                    'Unstick implements that thesis in one session: pick an activity, set a novelty dial, and get a five-track path from familiar to new.'
+                    'I scraped App Store, Play Store and Reddit reviews to find out why before designing anything, then built Unstick: '
+                    'pick an activity, set a novelty dial and get a five-track path from familiar to new.'
                 )},
                 {'label': 'Result', **_text(narrative[3])},
             ],
             'context': [
-                "Users weren't asking for more recommendations — they were stuck in repeat-listening loops.",
+                "Reviews didn't ask for more recommendations. They described replaying the same songs.",
                 narrative[1],
             ],
             'research': [
                 {'label': 'Sources', **_text('App Store, Play Store, and Reddit reviews.')},
                 {'label': 'Sample size', **_todo('add how many reviews were scraped.')},
                 {'label': 'Method', **_text(
-                    'I scraped App Store, Play Store, and Reddit reviews to find the root causes before designing anything.'
+                    'Scraped App Store, Play Store and Reddit reviews and grouped the reasons people gave for listening to the same music.'
                 )},
             ],
             'insight': quote,
             'solution': [narrative[2], narrative[3]],
             'not_built': [
-                'One nudge, one action, under thirty seconds — no full library reset.',
-                "Discovery shouldn't reset what people already love — it should bridge from where they already are.",
+                'A full library reset or a new recommendations feed. Unstick changes one session and leaves the rest of the library as it is.',
             ],
             'not_built_todo': None,
             'metrics': [],
@@ -403,21 +402,21 @@ def case_sections(project):
         return {
             'tldr': [
                 {'label': 'Problem', **_text(
-                    "PM teams drown in reviews. The job isn't to read them all — it's to surface what's actually broken."
+                    'Product teams get more reviews than they can read, and need to know each week what is broken.'
                 )},
                 {'label': 'What I did', **_text(
-                    'I scraped 1,499 real Groww reviews and built a pipeline that handles Hindi text, emoji-only posts, and one-word ratings.'
+                    'I scraped 1,499 Groww reviews and built a pipeline that handles Hindi text, emoji-only posts and one-word ratings.'
                 )},
                 {'label': 'Result', **_text(narrative[1])},
             ],
             'context': [
-                "PM teams drown in reviews. The job isn't to read them all — it's to surface what's actually broken.",
+                'Product teams get more reviews than they can read, and need to know each week what is broken.',
             ],
             'research': [
-                {'label': 'Sources', **_text('1,499 real Groww reviews.')},
+                {'label': 'Sources', **_text('Groww app reviews.')},
                 {'label': 'Sample size', **_text('1,499')},
                 {'label': 'Method', **_text(
-                    'I scraped 1,499 real Groww reviews and built a pipeline that handles Hindi text, emoji-only posts, and one-word ratings.'
+                    'I scraped 1,499 Groww reviews and built a pipeline that handles Hindi text, emoji-only posts and one-word ratings.'
                 )},
             ],
             'insight': quote,
@@ -426,7 +425,7 @@ def case_sections(project):
             'not_built_todo': 'add what you chose not to build and why.',
             'metrics': [
                 project['deck'],
-                'Zero manual steps after the initial build.',
+                'No manual steps after the first build.',
             ],
             'metrics_figure': None,
             'metrics_todo': None,
@@ -440,7 +439,7 @@ def case_sections(project):
         return {
             'tldr': [
                 {'label': 'Problem', **_text(
-                    "HDFC MF documentation is dense and hard to navigate — users can't find answers without reading entire PDFs."
+                    'HDFC MF documents are long and hard to search, so investors end up reading whole PDFs to answer one question.'
                 )},
                 {'label': 'What I did', **_text(
                     'I chunked and embedded FAQ documents, built a retrieval pipeline, and wrapped it in Streamlit so users can query in plain English.'
@@ -465,7 +464,7 @@ def case_sections(project):
             'metrics_figure': None,
             'metrics_todo': "add what you measured, or how you'd measure success.",
             'tradeoffs': [
-                "Next iteration: source citations per answer so trust isn't assumed.",
+                'Next: show the source for each answer, so users can check it.',
             ],
             'tradeoffs_todo': 'add the trade-offs.',
             'links': links,
@@ -519,7 +518,7 @@ def case_sections(project):
             'metrics_figure': _figure(project),
             'metrics_todo': None,
             'tradeoffs': [
-                'The counter-metric — review conversion rate — is held flat.',
+                'The counter-metric, review conversion rate, is held flat.',
             ],
             'tradeoffs_todo': "add what's next.",
             'links': links,
@@ -566,7 +565,7 @@ def case_sections(project):
             'metrics_todo': None,
             'tradeoffs': [
                 'How salary is counted, before or after advances and with or without the spare driver, is the '
-                'owner’s decision, not a software rule. Fleet Desk shows the difference instead of picking one.',
+                'owner’s call, so Fleet Desk shows both totals.',
                 'I didn’t trust the LLM with money: every parsed trip goes through odometer and total checks before '
                 'it reaches P&L or payroll.',
                 'Status: paused and not deployed. A production launch still needs a security-rules test and a '
