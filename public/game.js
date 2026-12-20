@@ -1,5 +1,5 @@
-/* Fleet Run: a tiny pixel game for the hero handheld.
-   Drive a cement mixer, jump the cones, collect chat bubbles (trips).
+/* Ship It: a tiny pixel game for the hero handheld.
+   Run, jump the bugs, collect lightbulbs (ideas).
    Space / Up / W / Enter, the A button, or a tap on the screen to jump. */
 (function () {
   var root = document.querySelector('[data-game]');
@@ -13,7 +13,7 @@
   var still = window.matchMedia('(prefers-reduced-motion: reduce)');
   var FONT = '"Press Start 2P", monospace';
   var hi = 0;
-  try { hi = parseInt(localStorage.getItem('fleetrun-hi') || '0', 10) || 0; } catch (e) {}
+  try { hi = parseInt(localStorage.getItem('shipit-hi') || '0', 10) || 0; } catch (e) {}
 
   var mode = 'attract', paused = false;
   var t = 0, speed, dist, score, truck, things, spawnIn, last = 0, running = false, visible = true;
@@ -25,7 +25,7 @@
 
   function reset() {
     speed = 90; dist = 0; score = 0; spawnIn = 1.2; things = [];
-    truck = { x: 34, y: GROUND, vy: 0, onGround: true };
+    truck = { x: 40, y: GROUND, vy: 0, onGround: true };
   }
   reset();
 
@@ -65,35 +65,37 @@
     var p = (dist * 0.6) % 60;
     for (var px = -p; px < W; px += 60) { rect(px, GROUND - 30, 2, 30, '#1E1428'); rect(px - 4, GROUND - 30, 10, 2, '#1E1428'); }
   }
-  function mixer(x, y) {
-    var bob = truck.onGround && mode !== 'attract-still' ? (Math.floor(t * 12) % 2) : 0;
-    y -= bob;
-    rect(x, y - 8, 36, 3, '#1A1A1E');                      // chassis
-    rect(x + 1, y - 20, 22, 11, '#D9DBD5');                // drum
-    rect(x + 3, y - 22, 18, 2, '#D9DBD5'); rect(x + 3, y - 9, 18, 1, '#B9BBB5');
-    var s = Math.floor(t * 10) % 6;                         // rotating stripes
-    for (var k = 0; k < 4; k++) rect(x + 3 + ((k * 6 + s) % 20), y - 20, 2, 11, '#8A8C88');
-    rect(x + 23, y - 15, 2, 7, '#3A3A40');                 // drum stand
-    rect(x + 25, y - 19, 11, 11, '#FF5A00');               // cab
-    rect(x + 27, y - 17, 7, 4, '#9DD3FF');                 // window
-    rect(x + 34, y - 11, 2, 2, '#FFE14D');                 // headlight
-    wheel(x + 5, y - 6); wheel(x + 15, y - 6); wheel(x + 28, y - 6);
+  function runner(x, y) {
+    var air = !truck.onGround, f = air ? 2 : Math.floor(t * 10) % 2;
+    var SK = '#F2C9A0', HR = '#2A1B1B', TOP = '#FF5A00', PANT = '#22304F', SH = '#F2F2EE';
+    rect(x + 4, y - 22, 7, 2, HR);                         // hair top
+    rect(x + 3, y - 20, 2, 5, HR); rect(x + 1, y - 19, 2, 4, HR);   // ponytail
+    rect(x + 5, y - 20, 6, 5, SK);                         // face
+    rect(x + 9, y - 19, 1, 1, '#1A1A1E');                  // eye
+    rect(x + 4, y - 15, 8, 7, TOP);                        // shirt
+    rect(x + 11, y - 14, 3, 2, SK);                        // arm forward
+    rect(x + 1, y - 13, 3, 2, SK);                         // arm back
+    rect(x + 4, y - 8, 8, 2, PANT);                        // hips
+    if (f === 0) { rect(x + 4, y - 6, 3, 4, PANT); rect(x + 9, y - 6, 3, 3, PANT); rect(x + 3, y - 2, 4, 2, SH); rect(x + 10, y - 3, 4, 2, SH); }
+    else if (f === 1) { rect(x + 6, y - 6, 3, 4, PANT); rect(x + 6, y - 2, 4, 2, SH); }
+    else { rect(x + 3, y - 6, 3, 3, PANT); rect(x + 10, y - 7, 3, 3, PANT); rect(x + 2, y - 3, 4, 2, SH); rect(x + 12, y - 5, 3, 2, SH); }
   }
-  function wheel(x, y) { rect(x, y, 6, 6, '#0E0E10'); rect(x + 2, y + 2, 2, 2, '#9A9C9F'); }
-  function cone(o) {
-    var x = o.x, y = GROUND;
-    rect(x + 3, y - 12, 2, 2, '#FF5A00'); rect(x + 2, y - 10, 4, 2, '#FFFFFF');
-    rect(x + 2, y - 8, 4, 2, '#FF5A00'); rect(x + 1, y - 6, 6, 2, '#FF5A00'); rect(x + 1, y - 4, 6, 2, '#FFFFFF');
-    rect(x - 1, y - 2, 10, 2, '#1A1A1E');
+  function cone(o) {   // a software bug
+    var x = o.x, y = GROUND, k = Math.floor(t * 8) % 2;
+    rect(x + 1, y - 2 - k, 1, 2, '#0E0E10'); rect(x + 5, y - 2 + k - 1, 1, 2, '#0E0E10'); rect(x + 9, y - 2 - k, 1, 2, '#0E0E10');
+    rect(x + 1, y - 8, 10, 6, '#9BE15D'); rect(x + 2, y - 9, 8, 1, '#9BE15D');
+    rect(x + 6, y - 8, 1, 6, '#5E9C2E');
+    rect(x + 9, y - 10, 4, 3, '#5E9C2E'); rect(x + 11, y - 9, 1, 1, '#FF2D8E');
+    rect(x + 12, y - 12, 1, 2, '#0E0E10'); rect(x + 13, y - 13, 1, 1, '#0E0E10');
   }
-  function bubble(o) {
+  function bubble(o) { // a lightbulb idea
     var x = o.x, y = o.y + Math.round(Math.sin((t + o.x * 0.05) * 4));
-    rect(x + 1, y, 12, 9, '#4CD964'); rect(x, y + 1, 14, 7, '#4CD964');
-    rect(x + 2, y + 9, 3, 2, '#4CD964');
-    rect(x + 3, y + 4, 2, 2, '#FFFFFF'); rect(x + 6, y + 4, 2, 2, '#FFFFFF'); rect(x + 9, y + 4, 2, 2, '#FFFFFF');
+    rect(x + 2, y, 6, 1, '#FFE14D'); rect(x + 1, y + 1, 8, 6, '#FFE14D'); rect(x + 2, y + 7, 6, 1, '#FFE14D');
+    rect(x + 3, y + 2, 2, 2, '#FFFFFF');
+    rect(x + 3, y + 8, 4, 1, '#B9BBBE'); rect(x + 3, y + 9, 4, 1, '#8A8C88'); rect(x + 4, y + 10, 2, 1, '#6B6E74');
   }
   function hud() {
-    text('TRIPS ' + String(score).padStart(2, '0'), 6, 6, 8, '#FFFFFF');
+    text('IDEAS ' + String(score).padStart(2, '0'), 6, 6, 8, '#FFFFFF');
     text('HI ' + String(hi).padStart(2, '0'), W - 6, 6, 8, '#FFE14D', 'right');
   }
   function blink() { return still.matches || Math.floor(t * 2) % 2 === 0; }
@@ -104,17 +106,17 @@
     ridge(mountainsA, dist * 0.3, GROUND, '#2A1838', 6);
     road();
     things.forEach(function (o) { if (o.kind === 'cone') cone(o); else if (!o.got) bubble(o); });
-    mixer(truck.x, truck.y);
+    runner(truck.x, truck.y);
     if (mode === 'play') { hud(); if (paused) { rect(0, 52, W, 30, 'rgba(20,10,30,0.7)'); text('PAUSED', W / 2, 62, 8, '#FFFFFF', 'center'); } }
     if (mode === 'attract' || mode === 'attract-still') {
       rect(0, 26, W, 44, 'rgba(20,10,30,0.55)');
-      text('FLEET RUN', W / 2, 32, 16, '#FFE14D', 'center');
-      if (blink()) text('PRESS A TO DRIVE', W / 2, 56, 8, '#FFFFFF', 'center');
+      text('SHIP IT', W / 2, 32, 16, '#FFE14D', 'center');
+      if (blink()) text('PRESS A TO START', W / 2, 56, 8, '#FFFFFF', 'center');
     }
     if (mode === 'over') {
       rect(0, 24, W, 56, 'rgba(20,10,30,0.7)');
-      text('CRASHED', W / 2, 30, 16, '#FF5A00', 'center');
-      text('TRIPS ' + score + '   HI ' + hi, W / 2, 52, 8, '#FFFFFF', 'center');
+      text('BUG HIT!', W / 2, 30, 16, '#9BE15D', 'center');
+      text('IDEAS ' + score + '   HI ' + hi, W / 2, 52, 8, '#FFFFFF', 'center');
       if (blink()) text('PRESS A', W / 2, 66, 8, '#FFE14D', 'center');
     }
   }
@@ -140,19 +142,19 @@
     things.forEach(function (o) { o.x -= speed * dt; });
     things = things.filter(function (o) { return o.x > -20; });
 
-    // collisions (truck box: x+2..x+34, y-22..y-2)
-    var tx0 = truck.x + 3, tx1 = truck.x + 34, ty0 = truck.y - 22, ty1 = truck.y - 2;
+    // collisions (runner box: x+3..x+12, y-21..y-1)
+    var tx0 = truck.x + 3, tx1 = truck.x + 12, ty0 = truck.y - 21, ty1 = truck.y - 1;
     for (var i = 0; i < things.length; i++) {
       var o = things[i];
       if (o.kind === 'cone') {
-        if (demo && o.x - tx1 < 22 && o.x - tx1 > 6) jump();   // the demo driver jumps on its own
-        if (o.x + 7 > tx0 && o.x + 1 < tx1 && GROUND - 10 < ty1) {
+        if (demo && o.x - tx1 < 18 && o.x - tx1 > 4) jump();   // the demo driver jumps on its own
+        if (o.x + 11 > tx0 && o.x + 2 < tx1 && GROUND - 9 < ty1) {
           if (demo) { o.x = -50; continue; }
           mode = 'over';
-          if (score > hi) { hi = score; try { localStorage.setItem('fleetrun-hi', String(hi)); } catch (e) {} }
+          if (score > hi) { hi = score; try { localStorage.setItem('shipit-hi', String(hi)); } catch (e) {} }
           return;
         }
-      } else if (!o.got && o.x + 13 > tx0 && o.x < tx1 && o.y + 10 > ty0 && o.y < ty1) {
+      } else if (!o.got && o.x + 9 > tx0 && o.x < tx1 && o.y + 11 > ty0 && o.y < ty1) {
         o.got = true; if (!demo) score += 1;
       }
     }
@@ -198,6 +200,13 @@
   }
   document.addEventListener('visibilitychange', function () { if (document.hidden && mode === 'play') paused = true; sync(); });
   if (still.addEventListener) still.addEventListener('change', sync);
+
+  root.addEventListener('pointermove', function (e) {
+    if (e.pointerType !== 'mouse') return;
+    var r = root.getBoundingClientRect();
+    root.style.setProperty('--gx', ((e.clientX - r.left) / r.width * 100).toFixed(1) + '%');
+    root.style.setProperty('--gy', ((e.clientY - r.top) / r.height * 100).toFixed(1) + '%');
+  });
 
   function boot() { draw(); sync(); }
   if (document.fonts && document.fonts.load) document.fonts.load('8px "Press Start 2P"').then(boot, boot); else boot();

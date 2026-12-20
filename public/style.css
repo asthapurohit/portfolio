@@ -119,32 +119,58 @@ mark { background: none; color: inherit; }
 .parse figcaption { margin-top: 14px; font-size: 13px; color: var(--ink-2); line-height: 1.45; }
 .parse__replay { font: inherit; font-weight: 600; color: var(--ink); background: none; border: 0; padding: 8px 4px; text-decoration: underline; cursor: pointer; }
 
-/* HANDHELD (hero game) — an original console shape, not any real device */
-.handheld { position: relative; z-index: 2; display: grid; grid-template-columns: 17% minmax(0, 1fr) 17%; align-items: center; gap: 4%;
-  padding: 5% 5% 9%; border-radius: 60px / 50%; transform: rotate(-4deg);
-  background: linear-gradient(160deg, #2E3036 0%, #17181C 55%, #0C0D10 100%);
-  box-shadow: inset 0 2px 0 rgba(255,255,255,0.12), inset 0 -3px 0 rgba(0,0,0,0.5), 0 40px 60px -30px rgba(0,0,0,0.55); }
-.handheld__screen { background: #050507; border-radius: 8px; padding: 6px; box-shadow: inset 0 0 0 2px #2A2C31; }
-.handheld__screen canvas { display: block; width: 100%; aspect-ratio: 240 / 136; image-rendering: pixelated; border-radius: 3px; touch-action: manipulation; }
-.handheld__screen canvas:focus-visible { outline: 3px solid #FFE14D; outline-offset: 4px; }
-.handheld__left, .handheld__right { display: grid; justify-items: center; gap: 18px; }
-.dpad { position: relative; width: 58px; height: 58px; }
-.dpad i { position: absolute; background: #0B0B0D; border-radius: 5px; box-shadow: inset 0 2px 0 rgba(255,255,255,0.08); }
-.dpad i:first-child { left: 20px; top: 0; width: 18px; height: 58px; }
-.dpad i:last-child { top: 20px; left: 0; width: 58px; height: 18px; }
-.grille { width: 34px; height: 20px; background: radial-gradient(circle, #050506 1.6px, transparent 2px) 0 0 / 8px 8px; opacity: 0.9; }
-.handheld__ab { position: relative; width: 70px; height: 64px; }
-.hb { position: absolute; width: 34px; height: 34px; border-radius: 50%; border: 0; font: 700 13px/1 var(--body); color: #fff; cursor: pointer;
-  box-shadow: inset 0 -3px 0 rgba(0,0,0,0.35), 0 2px 0 rgba(0,0,0,0.5); transition: transform 0.08s; }
-.hb:active { transform: translateY(2px); box-shadow: inset 0 -1px 0 rgba(0,0,0,0.35); }
-.hb--a { right: 0; top: 0; background: var(--orange); }
-.hb--b { left: 0; bottom: 0; background: var(--magenta); }
-.hb-start { font: 600 10px/1 var(--body); letter-spacing: 0.04em; color: #B9BBBE; background: #0B0B0D; border: 0; border-radius: 999px; padding: 7px 12px; cursor: pointer; }
+/* HANDHELD (hero game): an original console shape, not any real device */
+.handheld { --gx: 30%; --gy: 20%; position: relative; z-index: 2; display: grid; grid-template-columns: 18% minmax(0, 1fr) 18%; align-items: center; gap: 3.5%;
+  padding: 6% 5% 10%; border-radius: 64px / 50%; transform: rotate(-4deg);
+  background:
+    radial-gradient(120% 70% at 50% -10%, rgba(255,255,255,0.16), transparent 55%),
+    linear-gradient(180deg, #3B3D44 0%, #24262B 38%, #15161A 78%, #0E0F12 100%);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255,255,255,0.28), inset 0 -8px 14px rgba(0,0,0,0.55), inset 0 0 0 1px rgba(255,255,255,0.05),
+    0 3px 0 #0A0A0C, 0 9px 0 -1px #060608, 0 12px 4px -2px rgba(0,0,0,0.35), 0 55px 70px -32px rgba(0,0,0,0.6); }
+.shoulder { position: absolute; top: -7px; width: 22%; height: 16px; z-index: -1; border-radius: 14px 14px 4px 4px;
+  background: linear-gradient(180deg, #4A4C53, #1B1C20); box-shadow: inset 0 1px 0 rgba(255,255,255,0.25); }
+.shoulder--l { left: 9%; } .shoulder--r { right: 9%; }
+.handheld__screen { position: relative; border-radius: 12px; padding: 7px; overflow: hidden;
+  background: linear-gradient(180deg, #121317, #050507); box-shadow: inset 0 0 0 1.5px #2C2E34, inset 0 3px 8px rgba(0,0,0,0.8), 0 1px 0 rgba(255,255,255,0.08); }
+.handheld__screen canvas { display: block; width: 100%; aspect-ratio: 240 / 136; image-rendering: pixelated; border-radius: 4px; touch-action: manipulation; }
+.handheld__screen canvas:focus-visible { outline: 3px solid #FFE14D; outline-offset: 2px; }
+.handheld__scan { position: absolute; inset: 7px; border-radius: 4px; pointer-events: none;
+  background: repeating-linear-gradient(180deg, rgba(0,0,0,0.13) 0 1px, transparent 1px 3px); mix-blend-mode: multiply; }
+.handheld__glass { position: absolute; inset: 0; border-radius: 12px; pointer-events: none;
+  background:
+    radial-gradient(60% 45% at var(--gx) var(--gy), rgba(255,255,255,0.16), transparent 70%),
+    linear-gradient(118deg, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0.06) 22%, transparent 22.5%, transparent 58%, rgba(255,255,255,0.07) 58.5%, transparent 70%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.35), inset 0 0 0 1px rgba(255,255,255,0.06), inset 0 -10px 18px rgba(255,255,255,0.03);
+  transition: background-position 0.2s; }
+.handheld__led { position: absolute; top: 3px; left: 50%; width: 5px; height: 5px; margin-left: -2px; border-radius: 50%; z-index: 1;
+  background: #6BFF8A; box-shadow: 0 0 6px 1px rgba(107,255,138,0.8); }
+.handheld__left, .handheld__right { display: grid; justify-items: center; gap: 20px; }
+.dpad { position: relative; width: 60px; height: 60px; filter: drop-shadow(0 2px 0 rgba(0,0,0,0.6)); }
+.dpad i { position: absolute; border-radius: 6px; background: linear-gradient(180deg, #2A2B30, #0F1013); box-shadow: inset 0 1px 0 rgba(255,255,255,0.16); }
+.dpad i:nth-child(1) { left: 20px; top: 0; width: 20px; height: 60px; }
+.dpad i:nth-child(2) { top: 20px; left: 0; width: 60px; height: 20px; }
+.dpad b { position: absolute; left: 25px; top: 25px; width: 10px; height: 10px; border-radius: 50%; background: radial-gradient(circle at 50% 70%, #26272C, #0C0C0F); }
+.stick { width: 40px; height: 40px; border-radius: 50%;
+  background: radial-gradient(circle at 50% 40%, #3A3C42 0%, #1D1E22 55%, #0B0B0D 100%);
+  box-shadow: inset 0 2px 3px rgba(255,255,255,0.12), inset 0 -3px 5px rgba(0,0,0,0.6), 0 0 0 4px #121316, 0 0 0 5px rgba(255,255,255,0.05); }
+.grille { position: absolute; bottom: 15%; width: 30px; height: 18px; background: radial-gradient(circle, #050506 1.5px, transparent 1.9px) 0 0 / 7px 7px; }
+.grille--l { left: 9%; } .grille--r { right: 9%; }
+.handheld__ab { position: relative; width: 74px; height: 66px; }
+.hb { position: absolute; width: 36px; height: 36px; border-radius: 50%; border: 0; font: 700 13px/1 var(--body); color: rgba(255,255,255,0.92); cursor: pointer;
+  text-shadow: 0 1px 0 rgba(0,0,0,0.35); box-shadow: inset 0 -3px 4px rgba(0,0,0,0.35), inset 0 2px 2px rgba(255,255,255,0.35), 0 3px 0 rgba(0,0,0,0.55), 0 0 0 3px #101114;
+  transition: transform 0.06s, box-shadow 0.06s; }
+.hb:active { transform: translateY(2px); box-shadow: inset 0 -1px 2px rgba(0,0,0,0.35), inset 0 2px 2px rgba(255,255,255,0.25), 0 1px 0 rgba(0,0,0,0.55), 0 0 0 3px #101114; }
+.hb--a { right: 0; top: 0; background: radial-gradient(circle at 35% 28%, #FFB27A 0%, #FF5A00 48%, #B83E00 100%); }
+.hb--b { left: 0; bottom: 0; background: radial-gradient(circle at 35% 28%, #FF8EC2 0%, #FF2D8E 48%, #B0155E 100%); }
+.hb-start { font: 600 10px/1 var(--body); letter-spacing: 0.06em; color: #9A9C9F; border: 0; border-radius: 999px; padding: 7px 13px; cursor: pointer;
+  background: linear-gradient(180deg, #1C1D21, #0B0B0D); box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), 0 1px 0 rgba(0,0,0,0.6); }
 .hb:focus-visible, .hb-start:focus-visible { outline: 3px solid #FFE14D; outline-offset: 3px; }
-.handheld__brand { position: absolute; left: 50%; bottom: 3.5%; transform: translateX(-50%); margin: 0; font: 700 12px/1 var(--display); letter-spacing: 0.3em; color: #6B6E74; }
+.handheld__brand { position: absolute; left: 50%; bottom: 4%; transform: translateX(-50%); margin: 0; font: 700 12px/1 var(--display); letter-spacing: 0.32em;
+  color: #2E3036; text-shadow: 0 1px 0 rgba(255,255,255,0.1), 0 -1px 0 rgba(0,0,0,0.6); }
 @media (max-width: 560px) {
-  .handheld { grid-template-columns: minmax(0, 1fr); padding: 14px 14px 40px; border-radius: 28px; transform: rotate(-2deg); }
-  .handheld__left { display: none; }
+  .handheld { grid-template-columns: minmax(0, 1fr); padding: 18px 14px 44px; border-radius: 30px; transform: rotate(-2deg); }
+  .handheld__left, .grille, .shoulder { display: none; }
   .handheld__right { grid-auto-flow: column; justify-content: space-between; align-items: center; padding: 0 8px; }
 }
 

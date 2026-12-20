@@ -18,13 +18,18 @@
         </p>
     </div>
 
-    <div class="handheld" data-game role="group" aria-label="Fleet Run, a small game. Press A, Space or tap the screen to jump over cones and collect chat bubbles.">
+    <div class="handheld" data-game role="group" aria-label="Ship It, a small game. Press A, Space or tap the screen to jump over bugs and collect ideas.">
+        <span class="shoulder shoulder--l" aria-hidden="true"></span>
+        <span class="shoulder shoulder--r" aria-hidden="true"></span>
         <div class="handheld__left" aria-hidden="true">
-            <span class="dpad"><i></i><i></i></span>
-            <span class="grille"></span>
+            <span class="dpad"><i></i><i></i><b></b></span>
+            <span class="stick"></span>
         </div>
         <div class="handheld__screen">
+            <span class="handheld__led" aria-hidden="true"></span>
             <canvas tabindex="0" aria-label="Game screen. Press Space or tap to jump."></canvas>
+            <span class="handheld__scan" aria-hidden="true"></span>
+            <span class="handheld__glass" aria-hidden="true"></span>
         </div>
         <div class="handheld__right">
             <span class="handheld__ab">
@@ -33,6 +38,8 @@
             </span>
             <button type="button" class="hb-start" data-start>Start</button>
         </div>
+        <span class="grille grille--l" aria-hidden="true"></span>
+        <span class="grille grille--r" aria-hidden="true"></span>
         <p class="handheld__brand" aria-hidden="true">AP-1</p>
     </div>
 
