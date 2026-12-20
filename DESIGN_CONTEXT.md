@@ -30,14 +30,13 @@ Colour encodes the work track everywhere: panel corner brackets, track names, me
 - **Hero:** huge uppercase headline (left), the AP-1 handheld (moulded shell, shoulder buttons, analog stick, domed A/B, power LED, glass screen cover whose glare follows the mouse, lacquer gloss, brushed-metal trim ring, contact shadow) with the Ship It pixel game: a runner jumps blue "AI" chips and collects lightbulb ideas; game over reads "AI-assisted, not AI-dependent." (right, `public/game.js`, an original console shape and game; Press Start 2P font on the canvas), then draggable stickers with real numbers only.
 - **Parse band:** the WhatsApp → trip demo card, laid out horizontally; plays once when scrolled into view.
 - **Cinema:** three full-screen scenes, one per track colour, each a giant real number with a one-line label and a case-study link. With motion they pin and play on scroll: letterbox bars close in, each scene wipes up over the last, the number zooms out from depth and pillars rise. Without motion they are three plain full-colour sections.
-- **Manifesto:** black band; words light up as it scrolls past.
 - **Work:** black band with a faint horizontal grid. One `section.track` per entry in `TRACKS` (`case_files.py`): sticky track name and description on the left, `article.panel`s on the right (screenshot or key metric, status, title, deck, meta, links). Then "Now building".
 - **About + contact:** text left, black contact card right.
 - **Case study:** 880px column, huge title, track sticker + status, key figure on black, sections with display headings, insight on a track-coloured block, prev/next.
 
 ## 4) Motion (public/motion.js)
 
-Signature moments: the hero parse demo (~3 s, with a Replay button) and the cinema scenes. Also: hero parallax exit, headline line reveal, stickers drop in and can be dragged, scroll-lit manifesto, panels frame in with corner brackets, plain-number metrics count up, Work title drifts on scroll.
+Signature moments: the hero game, the parse demo (~3 s, with a Replay button) and the cinema scenes. Also: hero parallax exit, headline line reveal, stickers drop in and can be dragged, panels frame in with corner brackets, plain-number metrics count up, Work title drifts on scroll.
 
 Rules: transforms and opacity only; everything is wrapped in `gsap.matchMedia('(prefers-reduced-motion: no-preference)')`; without JS or with reduced motion every element shows its final state (the HTML ships final state, JS hides it first). Don't add motion that isn't one of the above without a reason.
 
@@ -51,11 +50,11 @@ On devices with a mouse only, the arrow is a chunky SVG arrow set with CSS `curs
 
 ## 5) Data (`case_files.py`)
 
-Each project needs `track` (`b2b` | `ai` | `strategy`). Optional `status` (e.g. "Paused · not deployed") shows above the title. `cover_metric` longer than 4 characters is set smaller. Everything else as before: `case_page: False` items have no `/work/<slug>` page; every item with a case page needs a branch in `case_sections()`.
+`flagship: True` marks the one case study to read first (hero button and a "Start here" sticker). Each project needs `track` (`b2b` | `ai` | `strategy`). Optional `status` (e.g. "Paused · not deployed") shows above the title. `cover_metric` longer than 4 characters is set smaller. Everything else as before: `case_page: False` items have no `/work/<slug>` page; every item with a case page needs a branch in `case_sections()`.
 
 ## 6) Content rules
 
-Never invent metrics, quotes, results or client names. Clients of freelance work stay anonymous ("an 11-truck cement fleet", "a plastics manufacturer"). Missing values show as `TODO:`. The hero WhatsApp message is labelled as a sample.
+Never invent metrics, quotes, results or client names. Clients of freelance work stay anonymous ("an 11-truck cement fleet", "a plastics manufacturer"). Missing values are written as `_todo(...)` in `case_sections()`; visitors never see them. Run locally with `SHOW_TODOS=1` to show them. The hero WhatsApp message is labelled as a sample.
 
 ## 7) Known issues
 

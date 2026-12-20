@@ -17,6 +17,7 @@ CASE_FILES = [
     {
         'title': 'Fleet Desk',
         'slug': 'fleet-desk',
+        'flagship': True,
         'tag': 'B2B',
         'track': 'b2b',
         'deck': 'An AI operations desk for an 11-truck cement fleet: drivers keep reporting trips in Hinglish on WhatsApp, and the owner gets per-truck P&L, payroll and a list of what needs attention.',
@@ -127,7 +128,7 @@ CASE_FILES = [
         'slug': 'groww-weekly-review-pulse',
         'track': 'ai',
         'tag': 'Built',
-        'deck': 'An AI dashboard that turns 1,499 Groww app reviews into a weekly brief a PM can read in under 30 seconds.',
+        'deck': 'An AI dashboard that turns 1,499 Groww app reviews into a weekly brief a PM can read in under 30 seconds. It sorts reviews into themes with 84% accuracy.',
         'role': 'Solo Builder',
         'stack': 'React, Groq, Gemini, Vercel',
         'year': '2026',
@@ -146,7 +147,7 @@ CASE_FILES = [
         'slug': 'hdfc-mf-faq-chatbot',
         'track': 'ai',
         'tag': 'Built',
-        'deck': 'A RAG chatbot that answers questions about HDFC mutual fund documents in plain English.',
+        'deck': 'A RAG chatbot that answers questions about HDFC mutual fund documents in plain English. In testing it answered 26 of 30 real investor questions correctly.',
         'role': 'Product Builder',
         'stack': 'Python, RAG, Streamlit, LLM',
         'year': '2026',
@@ -424,7 +425,8 @@ def case_sections(project):
             'not_built': [],
             'not_built_todo': 'add what you chose not to build and why.',
             'metrics': [
-                project['deck'],
+                'Classifies reviews into themes with 84% accuracy.',
+                'Turns 1,499 reviews into a weekly brief a PM can read in under 30 seconds.',
                 'No manual steps after the first build.',
             ],
             'metrics_figure': None,
@@ -444,7 +446,7 @@ def case_sections(project):
                 {'label': 'What I did', **_text(
                     'I chunked and embedded FAQ documents, built a retrieval pipeline, and wrapped it in Streamlit so users can query in plain English.'
                 )},
-                {'label': 'Result', **_todo('add the result for this case.')},
+                {'label': 'Result', **_text('Answered 26 of 30 real investor questions correctly in testing.')},
             ],
             'context': [narrative[0]],
             'research': [
@@ -460,9 +462,9 @@ def case_sections(project):
             ],
             'not_built': [],
             'not_built_todo': 'add what you chose not to build and why.',
-            'metrics': [],
+            'metrics': ['26 of 30 real investor questions answered correctly in testing.'],
             'metrics_figure': None,
-            'metrics_todo': "add what you measured, or how you'd measure success.",
+            'metrics_todo': None,
             'tradeoffs': [
                 'Next: show the source for each answer, so users can check it.',
             ],

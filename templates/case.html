@@ -6,17 +6,18 @@
 
 {% macro facts(items) %}
 <dl class="facts">
-    {% for item in items %}
+    {% for item in items if item.text or show_todos %}
     <div>
         <dt>{{ item.label }}</dt>
         <dd>
             {% if item.text %}<p>{{ item.text }}</p>{% endif %}
-            {% if item.todo %}<p class="todo">TODO: {{ item.todo }}</p>{% endif %}
+            {% if item.todo and show_todos %}<p class="todo">TODO: {{ item.todo }}</p>{% endif %}
         </dd>
     </div>
     {% endfor %}
 </dl>
 {% endmacro %}
+{% macro todo(text) %}{% if text and show_todos %}<p class="todo">TODO: {{ text }}</p>{% endif %}{% endmacro %}
 
 <article class="study">
     <header class="study__head">
@@ -64,28 +65,35 @@
     <section class="study__sec" aria-labelledby="s-solution">
         <h2 id="s-solution">Solution and key decisions</h2>
         {% for p in study.solution %}<p>{{ p }}</p>{% endfor %}
+        {% if study.not_built or (show_todos and study.not_built_todo) %}
         <h3>What I chose not to build</h3>
         {% for p in study.not_built %}<p>{{ p }}</p>{% endfor %}
-        {% if study.not_built_todo %}<p class="todo">TODO: {{ study.not_built_todo }}</p>{% endif %}
+        {{ todo(study.not_built_todo) }}
+        {% endif %}
     </section>
 
+    {% if study.metrics or (show_todos and study.metrics_todo) %}
     <section class="study__sec" aria-labelledby="s-metrics">
         <h2 id="s-metrics">Metrics</h2>
         {% for p in study.metrics %}<p>{{ p }}</p>{% endfor %}
-        {% if study.metrics_todo %}<p class="todo">TODO: {{ study.metrics_todo }}</p>{% endif %}
+        {{ todo(study.metrics_todo) }}
     </section>
+    {% endif %}
 
+    {% if study.tradeoffs or (show_todos and study.tradeoffs_todo) %}
     <section class="study__sec" aria-labelledby="s-trade">
         <h2 id="s-trade">Trade-offs and what's next</h2>
         {% for p in study.tradeoffs %}<p>{{ p }}</p>{% endfor %}
-        {% if study.tradeoffs_todo %}<p class="todo">TODO: {{ study.tradeoffs_todo }}</p>{% endif %}
+        {{ todo(study.tradeoffs_todo) }}
     </section>
+    {% endif %}
 
-    {% if study.links %}
+    {% set live_links = study.links | selectattr('href') | list %}
+    {% if live_links or (show_todos and study.links) %}
     <section class="study__sec" aria-labelledby="s-links">
         <h2 id="s-links">Links</h2>
         <ul class="study__links">
-            {% for link in study.links %}
+            {% for link in study.links if link.href or show_todos %}
             <li>
                 {% if link.href %}<a href="{{ link.href }}" target="_blank" rel="noopener">{{ link.label }} ↗</a>{% if link.note %} <span class="note">{{ link.note }}</span>{% endif %}
                 {% else %}<span class="todo">{{ link.label }}: TODO: {{ link.todo }}</span>{% endif %}

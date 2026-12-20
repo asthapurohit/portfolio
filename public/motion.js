@@ -102,7 +102,7 @@
       var scenes = $$('.scene', cine);
       cine.classList.add('is-live');
       gsap.set(scenes.slice(1), { clipPath: 'inset(100% 0% 0% 0%)' });
-      var ct = gsap.timeline({ scrollTrigger: { trigger: cine, start: 'top top', end: '+=' + (scenes.length * 110) + '%', pin: true, scrub: 0.6, anticipatePin: 1 } });
+      var ct = gsap.timeline({ scrollTrigger: { trigger: cine, start: 'top top', end: '+=' + (scenes.length * 65) + '%', pin: true, scrub: 0.6, anticipatePin: 1 } });
       ct.to('.cine__bar', { scaleY: 1, duration: 0.4, ease: 'power2.out' });
       scenes.forEach(function (sc, i) {
         if (i) ct.to(sc, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.9, ease: 'power2.inOut' });
@@ -110,7 +110,7 @@
           .from($('.scene__num', sc), { scale: 2.6, yPercent: 18, autoAlpha: 0, transformOrigin: '0% 70%', duration: 1, ease: 'power3.out' }, '<')
           .from([$('.scene__tag', sc), $('.scene__label', sc), $('.scene__who', sc)], { y: 40, autoAlpha: 0, stagger: 0.1, duration: 0.5 }, '<0.45')
           .to($$('.pillars i', sc), { yPercent: -12, stagger: 0.03, duration: 0.8, ease: 'none' }, '<')
-          .to({}, { duration: 0.5 });
+          .to({}, { duration: 0.25 });
       });
       ct.to('.cine__bar', { scaleY: 0, duration: 0.4, ease: 'power2.in' });
     }

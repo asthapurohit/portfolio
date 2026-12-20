@@ -7,6 +7,7 @@ import html
 import math
 import re
 import socket
+import os
 import time
 
 from case_files import CASE_FILES, NOW_BUILDING, TRACKS, TRACK_BY_KEY, case_sections
@@ -16,7 +17,8 @@ app = Flask(__name__, static_folder='public', static_url_path='')
 
 @app.context_processor
 def _site_context():
-    return {'year': datetime.now().year}
+    # Set SHOW_TODOS=1 when running locally to see the missing-content notes on case pages.
+    return {'year': datetime.now().year, 'show_todos': os.environ.get('SHOW_TODOS') == '1'}
 
 SUBSTACK_RSS = "https://asthapurohit.substack.com/feed"
 RSS_TIMEOUT_SECONDS = 5

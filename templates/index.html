@@ -13,8 +13,8 @@
         </h1>
         <p class="hero__lede">I'm Astha Purohit. I've built products for a truck fleet, a factory, an engineering team at L&amp;T and fintech app users. NextLeap Top Fellow, open to APM roles.</p>
         <p class="hero__actions">
-            <a class="btn btn--ink" href="#work">See my work</a>
-            <a class="btn" href="/AsthaPurohit_Resume.pdf" target="_blank" rel="noopener">Resume ↗</a>
+            <a class="btn btn--ink" href="/work/fleet-desk">Start with Fleet Desk</a>
+            <a class="btn" href="#work">See all work</a>
         </p>
     </div>
 
@@ -96,14 +96,6 @@
     {% endfor %}
 </section>
 
-<!-- MANIFESTO: words light up as you scroll past -->
-<section class="manifesto" aria-label="How I work">
-    <p class="manifesto__text" data-litup>
-        Truck drivers already reported every trip on WhatsApp, so Fleet Desk reads their messages instead of asking for a form.
-        Teams at L&amp;T chased open issues over email, so the tracker sends the reminders for them.
-    </p>
-</section>
-
 <!-- WORK: three tracks, colour-coded -->
 <section class="work" id="work" aria-labelledby="work-title">
     <h2 class="work__title" id="work-title">Work</h2>
@@ -130,7 +122,7 @@
                 </div>
                 {% endif %}
                 <div class="panel__body">
-                    {% if p.status %}<p class="panel__status">{{ p.status }}</p>{% endif %}
+                    {% if p.flagship or p.status %}<p class="panel__status">{% if p.flagship %}<span class="sticker sticker--sm panel__start">Start here</span>{% endif %}{{ p.status or '' }}</p>{% endif %}
                     <h4 class="panel__title">{% if p.case_page is not false %}<a href="/work/{{ p.slug }}">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}</h4>
                     <p class="panel__deck">{{ p.deck }}</p>
                     <p class="panel__meta">{{ p.role }}, {{ p.year }}</p>
@@ -182,7 +174,7 @@
         <p class="contact__sub">B2B SaaS, AI products and fintech.</p>
         <ul class="contact__links">
             <li><a href="mailto:asthapurohit510@gmail.com">Email</a></li>
-            <li><a href="https://www.linkedin.com/in/astha-purohit/" target="_blank" rel="noopener">LinkedIn ↗</a></li>
+            <li><a href="https://www.linkedin.com/in/astha-purohit-bb3804290" target="_blank" rel="noopener">LinkedIn ↗</a></li>
             <li><a href="https://github.com/asthapurohit" target="_blank" rel="noopener">GitHub ↗</a></li>
             <li><a href="https://substack.com/@asthadiaries" target="_blank" rel="noopener">Substack ↗</a></li>
             <li><a href="/AsthaPurohit_Resume.pdf" target="_blank" rel="noopener">Resume ↗</a></li>

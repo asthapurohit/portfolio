@@ -300,6 +300,7 @@ mark { background: none; color: inherit; }
 .track--blue .panel__num { color: #7E9BFF; }
 .panel__num--long { font-size: clamp(40px, 4vw, 60px); }
 .panel__num-label { margin: 0; font-size: 14px; color: var(--night-2); }
+.panel__start { background: #FFE14D; color: var(--ink); border-color: #FFE14D; margin-right: 10px; vertical-align: middle; }
 .panel__status { margin: 0 0 8px; font-size: 13px; font-weight: 600; color: var(--c); }
 .track--blue .panel__status { color: #9DB2FF; }
 .panel__title { font-size: clamp(32px, 3.4vw, 46px); margin: 0 0 10px; }
