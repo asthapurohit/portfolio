@@ -9,9 +9,38 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/style.css">
+    <script>
+    /* Breathing intro: once per visit, never with reduced motion, never without JavaScript. */
+    try { if (!sessionStorage.getItem('breathed') && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('intro'); } catch (e) {}
+    </script>
 </head>
 <body class="{% block body_class %}{% endblock %}">
 
+<div class="breath" data-breath>
+    <div class="breath__orb" aria-hidden="true"></div>
+    <p class="breath__words" aria-hidden="true"><span class="breath__in">Breathe in</span><span class="breath__out">Breathe out</span></p>
+    <button class="breath__skip" type="button" data-breath-skip>Skip</button>
+</div>
+<script>
+(function () {
+  var root = document.documentElement;
+  if (!root.classList.contains('intro')) return;
+  var el = document.querySelector('[data-breath]'), done = false;
+  function end() {
+    if (done) return; done = true;
+    try { sessionStorage.setItem('breathed', '1'); } catch (e) {}
+    el.classList.add('is-leaving');
+    setTimeout(function () {
+      root.classList.remove('intro');
+      document.dispatchEvent(new Event('intro:done'));
+    }, 700);
+  }
+  setTimeout(end, 4000);
+  el.querySelector('[data-breath-skip]').addEventListener('click', end);
+  el.addEventListener('click', end);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') end(); });
+})();
+</script>
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="nav" data-nav>

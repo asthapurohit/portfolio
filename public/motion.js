@@ -56,7 +56,8 @@
       gsap.set(fields, { autoAlpha: 0, y: 10 });
       gsap.set('[data-bubble]', { autoAlpha: 0 });
 
-      var intro = gsap.timeline();
+      var intro = gsap.timeline({ paused: document.documentElement.classList.contains('intro') });
+      document.addEventListener('intro:done', function () { intro.play(); });
       intro.from('.hero__title .line > span', { yPercent: 110, duration: 0.9, ease: 'expo.out', stagger: 0.09 })
            .from('.hero__lede, .hero__actions', { y: 16, autoAlpha: 0, stagger: 0.08 }, '-=0.5')
            .from(parse, { y: 30, autoAlpha: 0, duration: 0.7 }, '-=0.7');

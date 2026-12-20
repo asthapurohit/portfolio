@@ -40,6 +40,10 @@ Signature moments: the hero parse demo (~3 s, with a Replay button) and the cine
 
 Rules: transforms and opacity only; everything is wrapped in `gsap.matchMedia('(prefers-reduced-motion: no-preference)')`; without JS or with reduced motion every element shows its final state (the HTML ships final state, JS hides it first). Don't add motion that isn't one of the above without a reason.
 
+### Breathing intro
+
+The first page of a visit opens with a 4-second breathing screen (soft orb grows for "Breathe in", shrinks for "Breathe out", CSS keyframes only), then lifts away and fires `intro:done`, which starts the hero animation. Once per visit (`sessionStorage` key `breathed`). Skip button, Esc or a click skips it. Not shown with reduced motion or without JavaScript. The inline script in `base.html` controls it.
+
 ### Cursor
 
 On devices with a mouse only, the arrow is a chunky SVG arrow set with CSS `cursor` (no JavaScript): black with a white outline, blue over anything clickable (links, buttons, project panels, the parse card). Stickers use the grab hand. Touch devices are unaffected.

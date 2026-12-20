@@ -38,6 +38,26 @@ mark { background: none; color: inherit; }
   .stickers .sticker:active { cursor: grabbing; }
 }
 
+/* BREATHING INTRO (once per visit; base.html decides when) */
+.breath { display: none; }
+.intro body { overflow: hidden; }
+.intro .breath { display: grid; place-items: center; align-content: center; gap: 36px; position: fixed; inset: 0; z-index: 200;
+  background: var(--concrete); transition: opacity 0.7s ease, transform 0.7s var(--ease-out); }
+.breath.is-leaving { opacity: 0; transform: translateY(-3%); pointer-events: none; }
+.breath__orb { width: min(52vw, 240px); aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(circle at 38% 32%, #FFFFFF 0%, #F3F3F0 45%, #D8DAD4 100%);
+  box-shadow: 0 30px 70px -30px rgba(0, 0, 0, 0.25); animation: breathe 4s ease-in-out both; }
+.breath__words { position: relative; height: 1.4em; margin: 0; width: 12em; text-align: center; font-size: 19px; color: var(--ink-2); letter-spacing: 0.01em; }
+.breath__words span { position: absolute; inset: 0; opacity: 0; }
+.breath__in { animation: word-in 4s ease-in-out both; }
+.breath__out { animation: word-out 4s ease-in-out both; }
+.breath__skip { position: absolute; bottom: max(28px, env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%);
+  font: 500 15px/1 var(--body); color: var(--ink-2); background: none; border: 0; padding: 14px 18px; border-radius: 999px; cursor: pointer; }
+.breath__skip:hover { background: rgba(0, 0, 0, 0.06); color: var(--ink); }
+@keyframes breathe { 0% { transform: scale(0.55); } 50% { transform: scale(1); } 100% { transform: scale(0.55); } }
+@keyframes word-in { 0% { opacity: 0; } 12% { opacity: 1; } 42% { opacity: 1; } 50% { opacity: 0; } 100% { opacity: 0; } }
+@keyframes word-out { 0%, 50% { opacity: 0; } 62% { opacity: 1; } 92% { opacity: 1; } 100% { opacity: 0.4; } }
+
 /* Display type */
 .hero__title, .work__title, .track__name, .panel__title, .panel__num, .about__title, .contact__big,
 .study__title, .study__num, .page__title, .study__sec h2, .study__quote blockquote p, .nav__logo {
