@@ -18,6 +18,35 @@
         </p>
     </div>
 
+    <div class="handheld" data-game role="group" aria-label="Fleet Run, a small game. Press A, Space or tap the screen to jump over cones and collect chat bubbles.">
+        <div class="handheld__left" aria-hidden="true">
+            <span class="dpad"><i></i><i></i></span>
+            <span class="grille"></span>
+        </div>
+        <div class="handheld__screen">
+            <canvas tabindex="0" aria-label="Game screen. Press Space or tap to jump."></canvas>
+        </div>
+        <div class="handheld__right">
+            <span class="handheld__ab">
+                <button type="button" class="hb hb--b" data-b aria-label="B, jump">B</button>
+                <button type="button" class="hb hb--a" data-a aria-label="A, start or jump">A</button>
+            </span>
+            <button type="button" class="hb-start" data-start>Start</button>
+        </div>
+        <p class="handheld__brand" aria-hidden="true">AP-1</p>
+    </div>
+
+    <ul class="stickers" aria-label="Highlights">
+        <li class="sticker s-orange" style="--r:-8deg">237 trips traced</li>
+        <li class="sticker s-blue" style="--r:6deg">1,499 reviews read</li>
+        <li class="sticker s-magenta" style="--r:-4deg">NextLeap Top Fellow</li>
+        <li class="sticker s-orange s-alt" style="--r:9deg">50+ daily users at L&amp;T</li>
+    </ul>
+    <p class="stickers__hint" data-drag-hint hidden>The stickers move. Drag them.</p>
+</section>
+
+<!-- PARSE: how Fleet Desk reads a trip. Plays when it scrolls into view. -->
+<section class="parse-band" aria-label="How Fleet Desk reads a trip">
     <figure class="parse is-done" data-parse aria-labelledby="parse-cap">
         <div class="parse__chat">
             <p class="parse__who">Driver, on WhatsApp</p>
@@ -34,14 +63,6 @@
         </dl>
         <figcaption id="parse-cap">Sample message. Fleet Desk turns a driver's Hinglish WhatsApp report into a trip record, so drivers don't have to fill in a form. <button class="parse__replay" type="button" data-replay hidden>Replay</button></figcaption>
     </figure>
-
-    <ul class="stickers" aria-label="Highlights">
-        <li class="sticker s-orange" style="--r:-8deg">237 trips traced</li>
-        <li class="sticker s-blue" style="--r:6deg">1,499 reviews read</li>
-        <li class="sticker s-magenta" style="--r:-4deg">NextLeap Top Fellow</li>
-        <li class="sticker s-orange s-alt" style="--r:9deg">50+ daily users at L&amp;T</li>
-    </ul>
-    <p class="stickers__hint" data-drag-hint hidden>The stickers move. Drag them.</p>
 </section>
 
 <!-- CINEMA: three full-screen scenes, one per work track. With motion they pin and

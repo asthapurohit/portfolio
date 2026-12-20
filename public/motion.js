@@ -45,7 +45,7 @@
     // HERO
     var hero = $('[data-hero]');
     if (hero) {
-      var parse = $('[data-parse]', hero);
+      var parse = $('[data-parse]');
       var marks = $$('mark', parse);
       var fields = $$('.parse__trip > div', parse);
       var replay = $('[data-replay]', parse);
@@ -60,7 +60,7 @@
       document.addEventListener('intro:done', function () { intro.play(); });
       intro.from('.hero__title .line > span', { yPercent: 110, duration: 0.9, ease: 'expo.out', stagger: 0.09 })
            .from('.hero__lede, .hero__actions', { y: 16, autoAlpha: 0, stagger: 0.08 }, '-=0.5')
-           .from(parse, { y: 30, autoAlpha: 0, duration: 0.7 }, '-=0.7');
+           .from('.handheld', { y: 60, rotation: -14, autoAlpha: 0, duration: 0.9, ease: 'back.out(1.4)' }, '-=0.7');
 
       // The parse: message arrives, each value lights up, then lands in its field.
       var tl = gsap.timeline({ paused: true });
@@ -74,7 +74,7 @@
       });
       tl.to(fields[fields.length - 1], { autoAlpha: 1, y: 0, duration: 0.45, ease: 'back.out(1.6)' }, '+=0.3')
         .call(function () { parse.classList.add('is-done'); if (replay) replay.hidden = false; });
-      intro.add(function () { tl.play(0); }, '-=0.2');
+      ScrollTrigger.create({ trigger: parse, start: 'top 75%', once: true, onEnter: function () { tl.play(0); } });
 
       var again = function () { if (replay) replay.hidden = true; tl.restart(); };
       if (replay) replay.addEventListener('click', function (e) { e.stopPropagation(); again(); });
@@ -93,7 +93,7 @@
     if (hero) {
       var exit = { trigger: hero, start: 'top top', end: 'bottom top', scrub: true };
       gsap.to('.hero__title', { yPercent: -18, ease: 'none', scrollTrigger: exit });
-      gsap.to('[data-parse]', { y: -120, ease: 'none', scrollTrigger: exit });
+      gsap.to('.handheld', { y: -90, ease: 'none', scrollTrigger: exit });
     }
 
     // CINEMA: pinned, scrubbed scenes

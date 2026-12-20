@@ -27,7 +27,8 @@ Colour encodes the work track everywhere: panel corner brackets, track names, me
 ## 3) Layout
 
 - **Nav:** floating white pill, fixed; hides on scroll down, returns on scroll up or focus.
-- **Hero:** huge uppercase headline (left), the WhatsApp → trip "parse" demo card (right), then draggable stickers with real numbers only.
+- **Hero:** huge uppercase headline (left), the AP-1 handheld with the Fleet Run pixel game (right, `public/game.js`, an original console shape and game; Press Start 2P font on the canvas), then draggable stickers with real numbers only.
+- **Parse band:** the WhatsApp → trip demo card, laid out horizontally; plays once when scrolled into view.
 - **Cinema:** three full-screen scenes, one per track colour, each a giant real number with a one-line label and a case-study link. With motion they pin and play on scroll: letterbox bars close in, each scene wipes up over the last, the number zooms out from depth and pillars rise. Without motion they are three plain full-colour sections.
 - **Manifesto:** black band; words light up as it scrolls past.
 - **Work:** black band with a faint horizontal grid. One `section.track` per entry in `TRACKS` (`case_files.py`): sticky track name and description on the left, `article.panel`s on the right (screenshot or key metric, status, title, deck, meta, links). Then "Now building".
