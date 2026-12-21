@@ -57,7 +57,7 @@
         {{ facts(study.research) }}
     </section>
 
-    <section class="study__quote" aria-labelledby="s-insight">
+    <section class="study__quote{% if study.insight|length > 70 %} study__quote--long{% endif %}" aria-labelledby="s-insight">
         <h2 id="s-insight">Key insight</h2>
         <blockquote><p>{{ study.insight }}</p></blockquote>
     </section>

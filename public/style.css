@@ -88,12 +88,12 @@ mark { background: none; color: inherit; }
 .btn--ink:hover { background: var(--blue); border-color: var(--blue); }
 
 /* HERO */
-.hero { position: relative; overflow-x: clip; max-width: var(--max); margin: 0 auto; padding: 112px var(--gutter) 56px;
+.hero { position: relative; overflow-x: clip; max-width: var(--max); margin: 0 auto; padding: 104px var(--gutter) 56px;
   display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 40px 56px; align-items: center; min-height: 100svh; }
-.hero__title { font-size: clamp(56px, 8.2vw, 126px); margin: 0; }
+.hero__title { font-size: clamp(56px, min(8.2vw, 12.5vh), 126px); margin: 0; }
 .hero__title .line { display: block; overflow: hidden; padding-bottom: 0.04em; }
 .hero__title .line > span { display: inline-block; }
-.hero__lede { font-size: clamp(18px, 1.6vw, 21px); max-width: 34ch; margin: 28px 0 28px; color: var(--ink-2); }
+.hero__lede { font-size: clamp(18px, 1.6vw, 21px); max-width: 40ch; margin: 24px 0 24px; color: var(--ink-2); }
 .hero__lede, .hero__actions { position: relative; z-index: 2; }
 .hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 0; }
 
@@ -121,7 +121,7 @@ mark { background: none; color: inherit; }
 .parse__replay { font: inherit; font-weight: 600; color: var(--ink); background: none; border: 0; padding: 8px 4px; text-decoration: underline; cursor: pointer; }
 
 /* HANDHELD (hero game): an original console shape, not any real device */
-.handheld { --gx: 30%; --gy: 20%; position: relative; z-index: 2; display: grid; grid-template-columns: 18% minmax(0, 1fr) 18%; align-items: center; gap: 3.5%;
+.handheld { --gx: 30%; --gy: 20%; align-self: start; margin-top: clamp(16px, 7vh, 72px); position: relative; z-index: 2; display: grid; grid-template-columns: 18% minmax(0, 1fr) 18%; align-items: center; gap: 3.5%;
   padding: 6% 5% 10%; border-radius: 64px / 50%; transform: rotate(-4deg);
   background:
     radial-gradient(120% 70% at 50% -10%, rgba(255,255,255,0.16), transparent 55%),
@@ -241,6 +241,7 @@ mark { background: none; color: inherit; }
 
 @media (max-width: 900px) {
   .hero { grid-template-columns: minmax(0, 1fr); min-height: 0; padding-top: 104px; }
+  .handheld { margin-top: 8px; }
 }
 
 /* CINEMA */
@@ -401,6 +402,7 @@ mark { background: none; color: inherit; }
 .study__quote h2 { font-size: 15px; font-weight: 600; margin: 0 0 12px; }
 .study__quote blockquote { margin: 0; }
 .study__quote blockquote p { font-size: clamp(40px, 5.5vw, 72px); margin: 0; }
+.study__quote--long blockquote p { font-size: clamp(30px, 3.6vw, 46px); line-height: 0.95; }
 .study__links { padding-left: 1.1em; }
 .study__links li { margin-bottom: 8px; }
 .study__links .note { color: var(--ink-2); font-size: 14px; }
